@@ -50,6 +50,46 @@ function HomePage() {
             <ArrowUpRight className="size-4" />
           </Link>
         </aside>
+        <aside className="border-border/60 bg-card/40 mx-auto mt-4 max-w-5xl rounded-2xl border px-5 py-4">
+          <p className="text-primary text-xs font-semibold tracking-wide uppercase">
+            {m['site.home.explore_tools_eyebrow']()}
+          </p>
+          <p className="text-muted-foreground mt-1 text-sm leading-6">
+            {m['site.home.explore_tools_desc']()}
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+            {(
+              [
+                {
+                  href: '/video-face-swap',
+                  label: m['site.home.explore_vfs'](),
+                },
+                {
+                  href: '/live-face-swap',
+                  label: m['site.home.explore_lfs'](),
+                },
+                {
+                  href: '/jatayu-video-prompt',
+                  label: m['site.home.explore_jatayu'](),
+                },
+                {
+                  href: '/gta-5-goodbye-ai-video',
+                  label: m['site.home.explore_gta'](),
+                },
+              ] as const
+            ).map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="text-primary inline-flex items-center gap-1 text-sm font-semibold hover:underline"
+                >
+                  {item.label}
+                  <ArrowUpRight className="size-3.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </aside>
         <WhatIsGenjutsu />
         <HowGenjutsuWorks />
         <WhatYouCanChange />

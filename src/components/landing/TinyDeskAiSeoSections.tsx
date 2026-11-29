@@ -77,6 +77,10 @@ const FAQ_SCHEMA_KEYS = FAQ_KEYS;
 
 const RELATED_LINKS = [
   {
+    label: () => m['site.tinydesk.seo.related_vfs'](),
+    href: '/video-face-swap',
+  },
+  {
     label: () => m['site.tinydesk.seo.related_coldplay'](),
     href: '/coldplay-kiss-cam',
   },
@@ -93,6 +97,8 @@ const RELATED_LINKS = [
     href: '/wassup-in-a-minute-ai',
   },
 ] as const;
+// Jatayu omitted: Tiny Desk is a fixed desk-performance motion template;
+// Jatayu is a separate prompt/reference workflow — different product job.
 
 function faqAnswer(key: (typeof FAQ_KEYS)[number]['a']) {
   if (key === 'site.tinydesk.seo.faq9_a') {

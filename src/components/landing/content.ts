@@ -472,6 +472,22 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: 'Tools',
     links: [
       {
+        label: 'Video Face Swap',
+        href: '/video-face-swap',
+      },
+      {
+        label: 'Live Face Swap',
+        href: '/live-face-swap',
+      },
+      {
+        label: 'Jatayu Video Prompt',
+        href: '/jatayu-video-prompt',
+      },
+      {
+        label: 'GTA 5 Goodbye AI Video',
+        href: '/gta-5-goodbye-ai-video',
+      },
+      {
         label: 'Shan Shen Bu',
         href: '/shan-shen-bu',
       },
@@ -490,10 +506,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       {
         label: 'Burning Bridges AI',
         href: '/burning-bridges-ai',
-      },
-      {
-        label: 'GTA 5 Goodbye AI Video',
-        href: '/gta-5-goodbye-ai-video',
       },
       {
         label: 'Deck the Halls Dance AI',
@@ -581,10 +593,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
         href: '/image-to-video',
       },
       {
-        label: 'Video Face Swap',
-        href: '/video-face-swap',
-      },
-      {
         label: 'A2O LITE AI',
         href: 'https://a2oliteai.org',
       },
@@ -595,6 +603,10 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       {
         label: 'Video Text Remover',
         href: 'https://videotextremover.org',
+      },
+      {
+        label: 'ai rap video',
+        href: 'https://airapreel.com/',
       },
     ],
   },

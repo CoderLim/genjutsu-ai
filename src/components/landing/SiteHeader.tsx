@@ -44,9 +44,31 @@ const TOOLS_LINKS = [
     external: false,
     badge: false,
   },
+  {
+    label: m['site.header.video_face_swap'],
+    href: '/video-face-swap',
+    external: false,
+    badge: false,
+  },
+  {
+    label: m['site.header.live_face_swap'],
+    href: '/live-face-swap',
+    external: false,
+    badge: false,
+  },
 ] as const;
 
 const TRENDING_LINKS = [
+  {
+    label: 'Video Face Swap',
+    href: '/video-face-swap',
+    poster: '/og/video-face-swap.jpg',
+  },
+  {
+    label: 'Live Face Swap',
+    href: '/live-face-swap',
+    poster: '/og/live-face-swap.jpg',
+  },
   {
     label: 'Jatayu Video Prompt',
     href: '/jatayu-video-prompt',

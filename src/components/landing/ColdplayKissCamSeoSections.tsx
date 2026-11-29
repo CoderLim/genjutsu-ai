@@ -62,6 +62,10 @@ const RELATED_TEMPLATES = [
     href: '/live-face-swap',
   },
   {
+    label: () => m['site.kisscam.seo.related_vfs'](),
+    href: '/video-face-swap',
+  },
+  {
     label: () => 'Tiny Desk AI',
     href: '/tiny-desk-ai',
   },
