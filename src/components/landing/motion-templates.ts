@@ -103,6 +103,15 @@ const DEFAULT_OBJECTS_RESOLUTION = '480p' as const;
  */
 export const MOTION_TEMPLATES: MotionTemplate[] = [
   {
+    id: '58th-floor',
+    titleKey: 'site.templates.58th_floor',
+    poster: '/videos/58th-floor-tpl-poster.jpg',
+    // Link card only — product page uses Hotel Lobby / Fal Kling panel.
+    sourceVideo: '/videos/58th-floor-tpl.mp4',
+    href: '/58th-floor-ai-video',
+    aspect: 'landscape',
+  },
+  {
     id: 'huss-huss-huss-ai',
     titleKey: 'site.templates.huss_huss_huss_ai',
     poster: '/videos/huss-huss-huss-ai-tpl-poster.jpg',
