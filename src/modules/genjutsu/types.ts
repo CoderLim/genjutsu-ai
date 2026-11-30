@@ -18,6 +18,7 @@ export type GenjutsuProductId =
   | 'enzo-fernandez-ai'
   | 'flying-car-ai'
   | 'coldplay-kiss-cam'
+  | 'in-this-town-ai-video'
   | 'gangnam-style-ai'
   | 'gas-station-dance-ai'
   | 'burning-bridges-ai'

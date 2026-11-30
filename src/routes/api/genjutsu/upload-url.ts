@@ -168,6 +168,7 @@ import {
   ensureGasStationDanceAiTemplateInR2,
   ensureGlowStickAiTemplateInR2,
   ensureGta5GoodbyeAiVideoTemplateInR2,
+  ensureInThisTownAiVideoTemplateInR2,
   ensureSayItRightAiTemplateInR2,
   ensureShanShenBuTemplateInR2,
   ensureSmalltownBoyDanceTemplateInR2,
@@ -190,6 +191,7 @@ import {
   getGenjutsuInputKey,
   getGlowStickAiTemplateVideoKey,
   getGta5GoodbyeAiVideoTemplateVideoKey,
+  getInThisTownAiVideoTemplateVideoKey,
   getSayItRightAiTemplateVideoKey,
   getShanShenBuTemplateVideoKey,
   getSmalltownBoyDanceTemplateVideoKey,
@@ -224,6 +226,17 @@ import {
   assertGta5GoodbyeAiVideoProviderBinding,
   Gta5GoodbyeAiVideoProviderBindingError,
 } from '@/modules/gta-5-goodbye-ai-video/provider';
+import { isAllowedInThisTownAiVideoPrompt } from '@/modules/in-this-town-ai-video/assert';
+import {
+  IN_THIS_TOWN_AI_VIDEO_ASPECT_RATIO,
+  IN_THIS_TOWN_AI_VIDEO_MODE,
+  IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID,
+  IN_THIS_TOWN_AI_VIDEO_RESOLUTIONS,
+} from '@/modules/in-this-town-ai-video/constants';
+import {
+  assertInThisTownAiVideoProviderBinding,
+  InThisTownAiVideoProviderBindingError,
+} from '@/modules/in-this-town-ai-video/provider';
 import { isAllowedSayItRightAiPrompt } from '@/modules/say-it-right-ai/assert';
 import {
   SAY_IT_RIGHT_AI_ASPECT_RATIO,
@@ -338,6 +351,7 @@ async function POST({ request }: { request: Request }) {
     const isFlyingCarAi = product === FLYING_CAR_AI_PRODUCT_ID;
     const isShanShenBu = product === SHAN_SHEN_BU_PRODUCT_ID;
     const isColdplayKissCam = product === COLDPLAY_KISS_CAM_PRODUCT_ID;
+    const isInThisTownAiVideo = product === IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID;
     const isGangnamStyleAi = product === GANGNAM_STYLE_AI_PRODUCT_ID;
     const isGasStationDanceAi = product === GAS_STATION_DANCE_AI_PRODUCT_ID;
     const isGlowStickAi = product === GLOW_STICK_AI_PRODUCT_ID;
@@ -371,6 +385,7 @@ async function POST({ request }: { request: Request }) {
         isFlyingCarAi ||
         isShanShenBu ||
         isColdplayKissCam ||
+        isInThisTownAiVideo ||
         isGangnamStyleAi ||
         isGasStationDanceAi ||
         isGlowStickAi ||
@@ -396,6 +411,7 @@ async function POST({ request }: { request: Request }) {
         isFlyingCarAi ||
         isShanShenBu ||
         isColdplayKissCam ||
+        isInThisTownAiVideo ||
         isGangnamStyleAi ||
         isGasStationDanceAi ||
         isGlowStickAi ||
@@ -493,39 +509,41 @@ async function POST({ request }: { request: Request }) {
           ? 'A2O Lite AI preview must use 480p'
           : isColdplayKissCam
             ? 'Coldplay Kiss Cam preview must use 480p'
-            : isZombieHug
-              ? 'Zombie Hug preview must use 480p'
-              : isGangnamStyleAi
-                ? 'Gangnam Style AI preview must use 480p'
-                : isGasStationDanceAi
-                  ? 'Gas Station Dance AI preview must use 480p'
-                  : isGlowStickAi
-                    ? 'Glow Stick AI preview must use 480p'
-                    : isWassupInAMinuteAi
-                      ? 'Wassup in a Minute AI preview must use 480p'
-                      : isChipmunksDance
-                        ? 'Chipmunks Dance preview must use 480p'
-                        : isFlyingCarAi
-                          ? 'Flying Car AI preview must use 480p'
-                          : isShanShenBu
-                            ? 'Shan Shen Bu preview must use 480p'
-                            : isEnzoFernandezAi
-                              ? 'Enzo Fernandez AI preview must use 480p'
-                              : isBurningBridgesAi
-                                ? 'Burning Bridges AI preview must use 480p'
-                                : isGta5GoodbyeAiVideo
-                                  ? 'GTA 5 Goodbye AI Video preview must use 480p'
-                                  : isBicepHeartAi
-                                    ? 'Bicep Heart AI preview must use 480p'
-                                    : isSayItRightAi
-                                      ? 'Say It Right AI preview must use 480p'
-                                      : isDeckTheHallsDanceAi
-                                        ? 'Deck the Halls Dance AI preview must use 480p'
-                                        : isCanIRideDanceAi
-                                          ? 'Can I Ride Dance AI preview must use 480p'
-                                          : isSmalltown
-                                            ? 'Smalltown Boy Dance preview must use 480p'
-                                            : 'Crazy Frog preview must use 480p',
+            : isInThisTownAiVideo
+              ? 'In This Town AI Video preview must use 480p'
+              : isZombieHug
+                ? 'Zombie Hug preview must use 480p'
+                : isGangnamStyleAi
+                  ? 'Gangnam Style AI preview must use 480p'
+                  : isGasStationDanceAi
+                    ? 'Gas Station Dance AI preview must use 480p'
+                    : isGlowStickAi
+                      ? 'Glow Stick AI preview must use 480p'
+                      : isWassupInAMinuteAi
+                        ? 'Wassup in a Minute AI preview must use 480p'
+                        : isChipmunksDance
+                          ? 'Chipmunks Dance preview must use 480p'
+                          : isFlyingCarAi
+                            ? 'Flying Car AI preview must use 480p'
+                            : isShanShenBu
+                              ? 'Shan Shen Bu preview must use 480p'
+                              : isEnzoFernandezAi
+                                ? 'Enzo Fernandez AI preview must use 480p'
+                                : isBurningBridgesAi
+                                  ? 'Burning Bridges AI preview must use 480p'
+                                  : isGta5GoodbyeAiVideo
+                                    ? 'GTA 5 Goodbye AI Video preview must use 480p'
+                                    : isBicepHeartAi
+                                      ? 'Bicep Heart AI preview must use 480p'
+                                      : isSayItRightAi
+                                        ? 'Say It Right AI preview must use 480p'
+                                        : isDeckTheHallsDanceAi
+                                          ? 'Deck the Halls Dance AI preview must use 480p'
+                                          : isCanIRideDanceAi
+                                            ? 'Can I Ride Dance AI preview must use 480p'
+                                            : isSmalltown
+                                              ? 'Smalltown Boy Dance preview must use 480p'
+                                              : 'Crazy Frog preview must use 480p',
         { status: 400 }
       );
     }
@@ -800,6 +818,29 @@ async function POST({ request }: { request: Request }) {
         }
       );
     }
+    if (isInThisTownAiVideo && mode !== IN_THIS_TOWN_AI_VIDEO_MODE) {
+      return respErr('In This Town AI Video only supports objects-swap', {
+        status: 400,
+      });
+    }
+    if (
+      isInThisTownAiVideo &&
+      !IN_THIS_TOWN_AI_VIDEO_RESOLUTIONS.includes(
+        resolution as (typeof IN_THIS_TOWN_AI_VIDEO_RESOLUTIONS)[number]
+      )
+    ) {
+      return respErr('In This Town AI Video only supports 480p and 720p', {
+        status: 400,
+      });
+    }
+    if (isInThisTownAiVideo && !isAllowedInThisTownAiVideoPrompt(prompt)) {
+      return respErr(
+        'In This Town AI Video prompt does not match the fixed product prompt',
+        {
+          status: 400,
+        }
+      );
+    }
     if (isZombieHug && mode !== ZOMBIE_HUG_MODE) {
       return respErr('Zombie Hug only supports objects-swap', { status: 400 });
     }
@@ -977,37 +1018,39 @@ async function POST({ request }: { request: Request }) {
         ? 'A2O Lite AI'
         : isColdplayKissCam
           ? 'Coldplay Kiss Cam'
-          : isZombieHug
-            ? 'Zombie Hug'
-            : isGangnamStyleAi
-              ? 'Gangnam Style AI'
-              : isGasStationDanceAi
-                ? 'Gas Station Dance AI'
-                : isGlowStickAi
-                  ? 'Glow Stick AI'
-                  : isChipmunksDance
-                    ? 'Chipmunks Dance'
-                    : isFlyingCarAi
-                      ? 'Flying Car AI'
-                      : isShanShenBu
-                        ? 'Shan Shen Bu'
-                        : isEnzoFernandezAi
-                          ? 'Enzo Fernandez AI'
-                          : isBurningBridgesAi
-                            ? 'Burning Bridges AI'
-                            : isGta5GoodbyeAiVideo
-                              ? 'GTA 5 Goodbye AI Video'
-                              : isBicepHeartAi
-                                ? 'Bicep Heart AI'
-                                : isSayItRightAi
-                                  ? 'Say It Right AI'
-                                  : isDeckTheHallsDanceAi
-                                    ? 'Deck the Halls Dance AI'
-                                    : isCanIRideDanceAi
-                                      ? 'Can I Ride Dance AI'
-                                      : isSmalltown
-                                        ? 'Smalltown Boy Dance'
-                                        : 'Crazy Frog';
+          : isInThisTownAiVideo
+            ? 'In This Town AI Video'
+            : isZombieHug
+              ? 'Zombie Hug'
+              : isGangnamStyleAi
+                ? 'Gangnam Style AI'
+                : isGasStationDanceAi
+                  ? 'Gas Station Dance AI'
+                  : isGlowStickAi
+                    ? 'Glow Stick AI'
+                    : isChipmunksDance
+                      ? 'Chipmunks Dance'
+                      : isFlyingCarAi
+                        ? 'Flying Car AI'
+                        : isShanShenBu
+                          ? 'Shan Shen Bu'
+                          : isEnzoFernandezAi
+                            ? 'Enzo Fernandez AI'
+                            : isBurningBridgesAi
+                              ? 'Burning Bridges AI'
+                              : isGta5GoodbyeAiVideo
+                                ? 'GTA 5 Goodbye AI Video'
+                                : isBicepHeartAi
+                                  ? 'Bicep Heart AI'
+                                  : isSayItRightAi
+                                    ? 'Say It Right AI'
+                                    : isDeckTheHallsDanceAi
+                                      ? 'Deck the Halls Dance AI'
+                                      : isCanIRideDanceAi
+                                        ? 'Can I Ride Dance AI'
+                                        : isSmalltown
+                                          ? 'Smalltown Boy Dance'
+                                          : 'Crazy Frog';
       const previewImageCount =
         isTinyDeskAi || isWassupInAMinuteAi
           ? Math.max(0, contentTypes.length - 1)
@@ -1108,7 +1151,10 @@ async function POST({ request }: { request: Request }) {
             ? 'Upload exactly two reference images (lead and chaser)'
             : isTripleImageProduct
               ? 'Upload exactly three reference images'
-              : isA2oLiteAi || isColdplayKissCam || isZombieHug
+              : isA2oLiteAi ||
+                  isColdplayKissCam ||
+                  isInThisTownAiVideo ||
+                  isZombieHug
                 ? 'Upload exactly two reference images'
                 : isSingleImageProduct
                   ? 'Upload exactly one reference image'
@@ -1141,43 +1187,45 @@ async function POST({ request }: { request: Request }) {
                 ? getA2oLiteAiTemplateVideoKey()
                 : isColdplayKissCam
                   ? getColdplayKissCamTemplateVideoKey()
-                  : isZombieHug
-                    ? getZombieHugTemplateVideoKey(zombieAspectRatio!)
-                    : isGangnamStyleAi
-                      ? getGangnamStyleAiTemplateVideoKey()
-                      : isGasStationDanceAi
-                        ? getGasStationDanceAiTemplateVideoKey()
-                        : isGlowStickAi
-                          ? getGlowStickAiTemplateVideoKey()
-                          : isChipmunksDance
-                            ? getChipmunksDanceTemplateVideoKey()
-                            : isFlyingCarAi
-                              ? getFlyingCarAiTemplateVideoKey()
-                              : isShanShenBu
-                                ? getShanShenBuTemplateVideoKey()
-                                : isEnzoFernandezAi
-                                  ? getEnzoFernandezAiTemplateVideoKey()
-                                  : isBurningBridgesAi
-                                    ? getBurningBridgesAiTemplateVideoKey()
-                                    : isGta5GoodbyeAiVideo
-                                      ? getGta5GoodbyeAiVideoTemplateVideoKey()
-                                      : isTinyDeskAi
-                                        ? getTinyDeskAiTemplateVideoKey()
-                                        : isWassupInAMinuteAi
-                                          ? getWassupInAMinuteAiTemplateVideoKey()
-                                          : isSayItRightAi
-                                            ? getSayItRightAiTemplateVideoKey()
-                                            : isDeckTheHallsDanceAi
-                                              ? getDeckTheHallsDanceAiTemplateVideoKey(
-                                                  deckHallsCastMode ||
-                                                    DECK_THE_HALLS_DANCE_AI_DEFAULT_CAST_MODE
-                                                )
-                                              : isCanIRideDanceAi
-                                                ? getCanIRideDanceAiTemplateVideoKey(
-                                                    canIRideCastMode ||
-                                                      CAN_I_RIDE_DANCE_AI_DEFAULT_CAST_MODE
+                  : isInThisTownAiVideo
+                    ? getInThisTownAiVideoTemplateVideoKey()
+                    : isZombieHug
+                      ? getZombieHugTemplateVideoKey(zombieAspectRatio!)
+                      : isGangnamStyleAi
+                        ? getGangnamStyleAiTemplateVideoKey()
+                        : isGasStationDanceAi
+                          ? getGasStationDanceAiTemplateVideoKey()
+                          : isGlowStickAi
+                            ? getGlowStickAiTemplateVideoKey()
+                            : isChipmunksDance
+                              ? getChipmunksDanceTemplateVideoKey()
+                              : isFlyingCarAi
+                                ? getFlyingCarAiTemplateVideoKey()
+                                : isShanShenBu
+                                  ? getShanShenBuTemplateVideoKey()
+                                  : isEnzoFernandezAi
+                                    ? getEnzoFernandezAiTemplateVideoKey()
+                                    : isBurningBridgesAi
+                                      ? getBurningBridgesAiTemplateVideoKey()
+                                      : isGta5GoodbyeAiVideo
+                                        ? getGta5GoodbyeAiVideoTemplateVideoKey()
+                                        : isTinyDeskAi
+                                          ? getTinyDeskAiTemplateVideoKey()
+                                          : isWassupInAMinuteAi
+                                            ? getWassupInAMinuteAiTemplateVideoKey()
+                                            : isSayItRightAi
+                                              ? getSayItRightAiTemplateVideoKey()
+                                              : isDeckTheHallsDanceAi
+                                                ? getDeckTheHallsDanceAiTemplateVideoKey(
+                                                    deckHallsCastMode ||
+                                                      DECK_THE_HALLS_DANCE_AI_DEFAULT_CAST_MODE
                                                   )
-                                                : getSmalltownBoyDanceTemplateVideoKey()
+                                                : isCanIRideDanceAi
+                                                  ? getCanIRideDanceAiTemplateVideoKey(
+                                                      canIRideCastMode ||
+                                                        CAN_I_RIDE_DANCE_AI_DEFAULT_CAST_MODE
+                                                    )
+                                                  : getSmalltownBoyDanceTemplateVideoKey()
           );
         } else if (isCrazyFrog) {
           await ensureCrazyFrogTemplateInR2();
@@ -1185,6 +1233,8 @@ async function POST({ request }: { request: Request }) {
           await ensureA2oLiteAiTemplateInR2();
         } else if (isColdplayKissCam) {
           await ensureColdplayKissCamTemplateInR2();
+        } else if (isInThisTownAiVideo) {
+          await ensureInThisTownAiVideoTemplateInR2();
         } else if (isZombieHug) {
           await ensureZombieHugTemplateInR2(zombieAspectRatio!);
         } else if (isGangnamStyleAi) {
@@ -1234,37 +1284,39 @@ async function POST({ request }: { request: Request }) {
                 ? 'A2O Lite AI template is not configured in R2.'
                 : isColdplayKissCam
                   ? 'Coldplay Kiss Cam template is not configured in R2.'
-                  : isZombieHug
-                    ? 'Zombie Hug template is not configured in R2.'
-                    : isGangnamStyleAi
-                      ? 'Gangnam Style AI template is not configured in R2.'
-                      : isGasStationDanceAi
-                        ? 'Gas Station Dance AI template is not configured in R2.'
-                        : isGlowStickAi
-                          ? 'Glow Stick AI template is not configured in R2.'
-                          : isChipmunksDance
-                            ? 'Chipmunks Dance template is not configured in R2.'
-                            : isFlyingCarAi
-                              ? 'Flying Car AI template is not configured in R2.'
-                              : isShanShenBu
-                                ? 'Shan Shen Bu template is not configured in R2.'
-                                : isEnzoFernandezAi
-                                  ? 'Enzo Fernandez AI template is not configured in R2.'
-                                  : isBurningBridgesAi
-                                    ? 'Burning Bridges AI template is not configured in R2.'
-                                    : isGta5GoodbyeAiVideo
-                                      ? 'GTA 5 Goodbye AI Video template is not configured in R2.'
-                                      : isBicepHeartAi
-                                        ? 'Bicep Heart AI template is not configured in R2.'
-                                        : isTinyDeskAi
-                                          ? 'Tiny Desk AI template is not configured in R2.'
-                                          : isSayItRightAi
-                                            ? 'Say It Right AI template is not configured in R2.'
-                                            : isDeckTheHallsDanceAi
-                                              ? 'Deck the Halls Dance AI template is not configured in R2.'
-                                              : isCanIRideDanceAi
-                                                ? 'Can I Ride Dance AI template is not configured in R2.'
-                                                : 'Smalltown Boy Dance template is not configured in R2.'),
+                  : isInThisTownAiVideo
+                    ? 'In This Town AI Video template is not configured in R2.'
+                    : isZombieHug
+                      ? 'Zombie Hug template is not configured in R2.'
+                      : isGangnamStyleAi
+                        ? 'Gangnam Style AI template is not configured in R2.'
+                        : isGasStationDanceAi
+                          ? 'Gas Station Dance AI template is not configured in R2.'
+                          : isGlowStickAi
+                            ? 'Glow Stick AI template is not configured in R2.'
+                            : isChipmunksDance
+                              ? 'Chipmunks Dance template is not configured in R2.'
+                              : isFlyingCarAi
+                                ? 'Flying Car AI template is not configured in R2.'
+                                : isShanShenBu
+                                  ? 'Shan Shen Bu template is not configured in R2.'
+                                  : isEnzoFernandezAi
+                                    ? 'Enzo Fernandez AI template is not configured in R2.'
+                                    : isBurningBridgesAi
+                                      ? 'Burning Bridges AI template is not configured in R2.'
+                                      : isGta5GoodbyeAiVideo
+                                        ? 'GTA 5 Goodbye AI Video template is not configured in R2.'
+                                        : isBicepHeartAi
+                                          ? 'Bicep Heart AI template is not configured in R2.'
+                                          : isTinyDeskAi
+                                            ? 'Tiny Desk AI template is not configured in R2.'
+                                            : isSayItRightAi
+                                              ? 'Say It Right AI template is not configured in R2.'
+                                              : isDeckTheHallsDanceAi
+                                                ? 'Deck the Halls Dance AI template is not configured in R2.'
+                                                : isCanIRideDanceAi
+                                                  ? 'Can I Ride Dance AI template is not configured in R2.'
+                                                  : 'Smalltown Boy Dance template is not configured in R2.'),
           { code: 'TEMPLATE_NOT_CONFIGURED' },
           { status: 503 }
         );
@@ -1349,6 +1401,9 @@ async function POST({ request }: { request: Request }) {
     if (isColdplayKissCam && existing) {
       assertColdplayKissCamProviderBinding(existing.provider, existing.model);
     }
+    if (isInThisTownAiVideo && existing) {
+      assertInThisTownAiVideoProviderBinding(existing.provider, existing.model);
+    }
     if (isZombieHug && existing) {
       assertZombieHugProviderBinding(existing.provider, existing.model);
     }
@@ -1393,37 +1448,39 @@ async function POST({ request }: { request: Request }) {
           ? A2O_LITE_AI_ASPECT_RATIO
           : isColdplayKissCam
             ? COLDPLAY_KISS_CAM_ASPECT_RATIO
-            : isGangnamStyleAi
-              ? GANGNAM_STYLE_AI_ASPECT_RATIO
-              : isGasStationDanceAi
-                ? GAS_STATION_DANCE_AI_ASPECT_RATIO
-                : isGlowStickAi
-                  ? GLOW_STICK_AI_ASPECT_RATIO
-                  : isWassupInAMinuteAi
-                    ? WASSUP_IN_A_MINUTE_AI_ASPECT_RATIO
-                    : isChipmunksDance
-                      ? CHIPMUNKS_DANCE_ASPECT_RATIO
-                      : isFlyingCarAi
-                        ? FLYING_CAR_AI_ASPECT_RATIO
-                        : isShanShenBu
-                          ? SHAN_SHEN_BU_ASPECT_RATIO
-                          : isEnzoFernandezAi
-                            ? ENZO_FERNANDEZ_AI_ASPECT_RATIO
-                            : isBurningBridgesAi
-                              ? BURNING_BRIDGES_AI_ASPECT_RATIO
-                              : isGta5GoodbyeAiVideo
-                                ? GTA_5_GOODBYE_AI_VIDEO_ASPECT_RATIO
-                                : isBicepHeartAi
-                                  ? BICEP_HEART_AI_ASPECT_RATIO
-                                  : isTinyDeskAi
-                                    ? TINY_DESK_AI_ASPECT_RATIO
-                                    : isSayItRightAi
-                                      ? SAY_IT_RIGHT_AI_ASPECT_RATIO
-                                      : isDeckTheHallsDanceAi
-                                        ? DECK_THE_HALLS_DANCE_AI_ASPECT_RATIO
-                                        : isCanIRideDanceAi
-                                          ? CAN_I_RIDE_DANCE_AI_ASPECT_RATIO
-                                          : SMALLTOWN_ASPECT_RATIO;
+            : isInThisTownAiVideo
+              ? IN_THIS_TOWN_AI_VIDEO_ASPECT_RATIO
+              : isGangnamStyleAi
+                ? GANGNAM_STYLE_AI_ASPECT_RATIO
+                : isGasStationDanceAi
+                  ? GAS_STATION_DANCE_AI_ASPECT_RATIO
+                  : isGlowStickAi
+                    ? GLOW_STICK_AI_ASPECT_RATIO
+                    : isWassupInAMinuteAi
+                      ? WASSUP_IN_A_MINUTE_AI_ASPECT_RATIO
+                      : isChipmunksDance
+                        ? CHIPMUNKS_DANCE_ASPECT_RATIO
+                        : isFlyingCarAi
+                          ? FLYING_CAR_AI_ASPECT_RATIO
+                          : isShanShenBu
+                            ? SHAN_SHEN_BU_ASPECT_RATIO
+                            : isEnzoFernandezAi
+                              ? ENZO_FERNANDEZ_AI_ASPECT_RATIO
+                              : isBurningBridgesAi
+                                ? BURNING_BRIDGES_AI_ASPECT_RATIO
+                                : isGta5GoodbyeAiVideo
+                                  ? GTA_5_GOODBYE_AI_VIDEO_ASPECT_RATIO
+                                  : isBicepHeartAi
+                                    ? BICEP_HEART_AI_ASPECT_RATIO
+                                    : isTinyDeskAi
+                                      ? TINY_DESK_AI_ASPECT_RATIO
+                                      : isSayItRightAi
+                                        ? SAY_IT_RIGHT_AI_ASPECT_RATIO
+                                        : isDeckTheHallsDanceAi
+                                          ? DECK_THE_HALLS_DANCE_AI_ASPECT_RATIO
+                                          : isCanIRideDanceAi
+                                            ? CAN_I_RIDE_DANCE_AI_ASPECT_RATIO
+                                            : SMALLTOWN_ASPECT_RATIO;
 
     if (isFixedTemplateProduct) {
       await bindGenjutsuUploadInputs({
@@ -1459,39 +1516,41 @@ async function POST({ request }: { request: Request }) {
               ? A2O_LITE_AI_ASPECT_RATIO
               : isColdplayKissCam
                 ? COLDPLAY_KISS_CAM_ASPECT_RATIO
-                : isGangnamStyleAi
-                  ? GANGNAM_STYLE_AI_ASPECT_RATIO
-                  : isGasStationDanceAi
-                    ? GAS_STATION_DANCE_AI_ASPECT_RATIO
-                    : isGlowStickAi
-                      ? GLOW_STICK_AI_ASPECT_RATIO
-                      : isWassupInAMinuteAi
-                        ? WASSUP_IN_A_MINUTE_AI_ASPECT_RATIO
-                        : isChipmunksDance
-                          ? CHIPMUNKS_DANCE_ASPECT_RATIO
-                          : isFlyingCarAi
-                            ? FLYING_CAR_AI_ASPECT_RATIO
-                            : isShanShenBu
-                              ? SHAN_SHEN_BU_ASPECT_RATIO
-                              : isEnzoFernandezAi
-                                ? ENZO_FERNANDEZ_AI_ASPECT_RATIO
-                                : isBurningBridgesAi
-                                  ? BURNING_BRIDGES_AI_ASPECT_RATIO
-                                  : isGta5GoodbyeAiVideo
-                                    ? GTA_5_GOODBYE_AI_VIDEO_ASPECT_RATIO
-                                    : isBicepHeartAi
-                                      ? BICEP_HEART_AI_ASPECT_RATIO
-                                      : isTinyDeskAi
-                                        ? TINY_DESK_AI_ASPECT_RATIO
-                                        : isSayItRightAi
-                                          ? SAY_IT_RIGHT_AI_ASPECT_RATIO
-                                          : isDeckTheHallsDanceAi
-                                            ? DECK_THE_HALLS_DANCE_AI_ASPECT_RATIO
-                                            : isCanIRideDanceAi
-                                              ? CAN_I_RIDE_DANCE_AI_ASPECT_RATIO
-                                              : isSmalltown
-                                                ? SMALLTOWN_ASPECT_RATIO
-                                                : CRAZY_FROG_ASPECT_RATIO
+                : isInThisTownAiVideo
+                  ? IN_THIS_TOWN_AI_VIDEO_ASPECT_RATIO
+                  : isGangnamStyleAi
+                    ? GANGNAM_STYLE_AI_ASPECT_RATIO
+                    : isGasStationDanceAi
+                      ? GAS_STATION_DANCE_AI_ASPECT_RATIO
+                      : isGlowStickAi
+                        ? GLOW_STICK_AI_ASPECT_RATIO
+                        : isWassupInAMinuteAi
+                          ? WASSUP_IN_A_MINUTE_AI_ASPECT_RATIO
+                          : isChipmunksDance
+                            ? CHIPMUNKS_DANCE_ASPECT_RATIO
+                            : isFlyingCarAi
+                              ? FLYING_CAR_AI_ASPECT_RATIO
+                              : isShanShenBu
+                                ? SHAN_SHEN_BU_ASPECT_RATIO
+                                : isEnzoFernandezAi
+                                  ? ENZO_FERNANDEZ_AI_ASPECT_RATIO
+                                  : isBurningBridgesAi
+                                    ? BURNING_BRIDGES_AI_ASPECT_RATIO
+                                    : isGta5GoodbyeAiVideo
+                                      ? GTA_5_GOODBYE_AI_VIDEO_ASPECT_RATIO
+                                      : isBicepHeartAi
+                                        ? BICEP_HEART_AI_ASPECT_RATIO
+                                        : isTinyDeskAi
+                                          ? TINY_DESK_AI_ASPECT_RATIO
+                                          : isSayItRightAi
+                                            ? SAY_IT_RIGHT_AI_ASPECT_RATIO
+                                            : isDeckTheHallsDanceAi
+                                              ? DECK_THE_HALLS_DANCE_AI_ASPECT_RATIO
+                                              : isCanIRideDanceAi
+                                                ? CAN_I_RIDE_DANCE_AI_ASPECT_RATIO
+                                                : isSmalltown
+                                                  ? SMALLTOWN_ASPECT_RATIO
+                                                  : CRAZY_FROG_ASPECT_RATIO
           : undefined,
         videoKey: normalizedInputs[0].key,
         imageKeys: normalizedInputs.slice(1).map((item) => item.key),
@@ -1558,6 +1617,7 @@ async function POST({ request }: { request: Request }) {
       error instanceof FlyingCarAiProviderBindingError ||
       error instanceof ShanShenBuProviderBindingError ||
       error instanceof ColdplayKissCamProviderBindingError ||
+      error instanceof InThisTownAiVideoProviderBindingError ||
       error instanceof ZombieHugProviderBindingError ||
       error instanceof GangnamStyleAiProviderBindingError ||
       error instanceof GasStationDanceAiProviderBindingError ||

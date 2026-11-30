@@ -97,6 +97,12 @@ import {
   GTA_5_GOODBYE_AI_VIDEO_PRODUCT_ID,
   GTA_5_GOODBYE_AI_VIDEO_RESOLUTIONS,
 } from '@/modules/gta-5-goodbye-ai-video/constants';
+import { isAllowedInThisTownAiVideoPrompt } from '@/modules/in-this-town-ai-video/assert';
+import {
+  IN_THIS_TOWN_AI_VIDEO_MODE,
+  IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID,
+  IN_THIS_TOWN_AI_VIDEO_RESOLUTIONS,
+} from '@/modules/in-this-town-ai-video/constants';
 import { isAllowedSayItRightAiPrompt } from '@/modules/say-it-right-ai/assert';
 import {
   SAY_IT_RIGHT_AI_MODE,
@@ -447,6 +453,30 @@ async function POST({ request }: { request: Request }) {
     if (isColdplayKissCam && !isAllowedColdplayKissCamPrompt(prompt)) {
       return respErr(
         'Coldplay Kiss Cam prompt does not match the fixed product prompt',
+        {
+          status: 400,
+        }
+      );
+    }
+    const isInThisTownAiVideo = product === IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID;
+    if (isInThisTownAiVideo && mode !== IN_THIS_TOWN_AI_VIDEO_MODE) {
+      return respErr('In This Town AI Video only supports objects-swap', {
+        status: 400,
+      });
+    }
+    if (
+      isInThisTownAiVideo &&
+      !IN_THIS_TOWN_AI_VIDEO_RESOLUTIONS.includes(
+        resolution as (typeof IN_THIS_TOWN_AI_VIDEO_RESOLUTIONS)[number]
+      )
+    ) {
+      return respErr('In This Town AI Video only supports 480p and 720p', {
+        status: 400,
+      });
+    }
+    if (isInThisTownAiVideo && !isAllowedInThisTownAiVideoPrompt(prompt)) {
+      return respErr(
+        'In This Town AI Video prompt does not match the fixed product prompt',
         {
           status: 400,
         }

@@ -229,11 +229,12 @@ export function ImageToVideoSeoSections() {
 
       <section aria-labelledby="image-to-video-related">
         <h2 id="image-to-video-related" className={headingClass}>
-          Related one-photo video tools
+          Related AI video tools
         </h2>
         <p className={paragraphClass}>
           Prefer a fixed scene instead of writing your own motion prompt? These
-          Genjutsu pages lock a ready-made look and still start from a photo.
+          Genjutsu pages lock a ready-made look and start from one or more
+          photos.
         </p>
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
           <li>
@@ -249,6 +250,11 @@ export function ImageToVideoSeoSections() {
           <li>
             <Link href="/jatayu-video-prompt" className={articleLinkClass}>
               Jatayu video prompt
+            </Link>
+          </li>
+          <li>
+            <Link href="/in-this-town-ai-video" className={articleLinkClass}>
+              In This Town AI video (two-photo dance)
             </Link>
           </li>
           <li>

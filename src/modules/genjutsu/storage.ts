@@ -944,6 +944,12 @@ export function getColdplayKissCamTemplateVideoKey() {
     'genjutsu/templates/coldplay-kiss-cam-v3.mp4'
   );
 }
+export function getInThisTownAiVideoTemplateVideoKey() {
+  return (
+    envConfigs.in_this_town_ai_video_template_video_key?.trim() ||
+    'genjutsu/templates/in-this-town-ai-video.mp4'
+  );
+}
 
 export function getGangnamStyleAiTemplateVideoKey() {
   return (
@@ -1150,6 +1156,13 @@ export async function ensureColdplayKissCamTemplateInR2() {
     label: 'Coldplay Kiss Cam',
   });
 }
+export async function ensureInThisTownAiVideoTemplateInR2() {
+  return ensureGenjutsuPublicTemplateInR2({
+    key: getInThisTownAiVideoTemplateVideoKey(),
+    localRelative: 'public/videos/huss-huss-huss-ai-tpl.mp4',
+    label: 'In This Town AI Video',
+  });
+}
 
 export async function ensureGangnamStyleAiTemplateInR2() {
   return ensureGenjutsuPublicTemplateInR2({
@@ -1304,6 +1317,8 @@ export function getGenjutsuProductTemplateVideoKey(
       return getFlyingCarAiTemplateVideoKey();
     case 'coldplay-kiss-cam':
       return getColdplayKissCamTemplateVideoKey();
+    case 'in-this-town-ai-video':
+      return getInThisTownAiVideoTemplateVideoKey();
     case 'gangnam-style-ai':
       return getGangnamStyleAiTemplateVideoKey();
     case 'gas-station-dance-ai':
@@ -1362,6 +1377,8 @@ export async function ensureGenjutsuProductTemplateInR2(
       return ensureFlyingCarAiTemplateInR2();
     case 'coldplay-kiss-cam':
       return ensureColdplayKissCamTemplateInR2();
+    case 'in-this-town-ai-video':
+      return ensureInThisTownAiVideoTemplateInR2();
     case 'gangnam-style-ai':
       return ensureGangnamStyleAiTemplateInR2();
     case 'gas-station-dance-ai':
@@ -1480,6 +1497,7 @@ export async function sealGenjutsuTemplateR2Inputs(params: {
   const enzoFernandezAiKey = getEnzoFernandezAiTemplateVideoKey();
   const flyingCarAiKey = getFlyingCarAiTemplateVideoKey();
   const coldplayKissCamKey = getColdplayKissCamTemplateVideoKey();
+  const inThisTownAiVideoKey = getInThisTownAiVideoTemplateVideoKey();
   const gangnamStyleAiKey = getGangnamStyleAiTemplateVideoKey();
   const gasStationDanceAiKey = getGasStationDanceAiTemplateVideoKey();
   const glowStickAiKey = getGlowStickAiTemplateVideoKey();
@@ -1506,27 +1524,29 @@ export async function sealGenjutsuTemplateR2Inputs(params: {
                   ? await ensureFlyingCarAiTemplateInR2()
                   : params.templateVideoKey === coldplayKissCamKey
                     ? await ensureColdplayKissCamTemplateInR2()
-                    : params.templateVideoKey === gangnamStyleAiKey
-                      ? await ensureGangnamStyleAiTemplateInR2()
-                      : params.templateVideoKey === gasStationDanceAiKey
-                        ? await ensureGasStationDanceAiTemplateInR2()
-                        : params.templateVideoKey === glowStickAiKey
-                          ? await ensureGlowStickAiTemplateInR2()
-                          : params.templateVideoKey === chipmunksDanceKey
-                            ? await ensureChipmunksDanceTemplateInR2()
-                            : params.templateVideoKey === burningBridgesAiKey
-                              ? await ensureBurningBridgesAiTemplateInR2()
-                              : params.templateVideoKey ===
-                                  gta5GoodbyeAiVideoKey
-                                ? await ensureGta5GoodbyeAiVideoTemplateInR2()
-                                : params.templateVideoKey === bicepHeartKey
-                                  ? await ensureBicepHeartTemplateInR2()
-                                  : params.templateVideoKey === tinyDeskAiKey
-                                    ? await ensureTinyDeskAiTemplateInR2()
-                                    : params.templateVideoKey ===
-                                        wassupInAMinuteAiKey
-                                      ? await ensureWassupInAMinuteAiTemplateInR2()
-                                      : params.templateVideoKey;
+                    : params.templateVideoKey === inThisTownAiVideoKey
+                      ? await ensureInThisTownAiVideoTemplateInR2()
+                      : params.templateVideoKey === gangnamStyleAiKey
+                        ? await ensureGangnamStyleAiTemplateInR2()
+                        : params.templateVideoKey === gasStationDanceAiKey
+                          ? await ensureGasStationDanceAiTemplateInR2()
+                          : params.templateVideoKey === glowStickAiKey
+                            ? await ensureGlowStickAiTemplateInR2()
+                            : params.templateVideoKey === chipmunksDanceKey
+                              ? await ensureChipmunksDanceTemplateInR2()
+                              : params.templateVideoKey === burningBridgesAiKey
+                                ? await ensureBurningBridgesAiTemplateInR2()
+                                : params.templateVideoKey ===
+                                    gta5GoodbyeAiVideoKey
+                                  ? await ensureGta5GoodbyeAiVideoTemplateInR2()
+                                  : params.templateVideoKey === bicepHeartKey
+                                    ? await ensureBicepHeartTemplateInR2()
+                                    : params.templateVideoKey === tinyDeskAiKey
+                                      ? await ensureTinyDeskAiTemplateInR2()
+                                      : params.templateVideoKey ===
+                                          wassupInAMinuteAiKey
+                                        ? await ensureWassupInAMinuteAiTemplateInR2()
+                                        : params.templateVideoKey;
 
   assertSafeObjectKey(templateVideoKey);
   if (!templateVideoKey.startsWith('genjutsu/')) {

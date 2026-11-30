@@ -36,6 +36,7 @@ const STATIC_PATHS = [
   '/bicep-heart-ai',
   '/glow-stick-ai',
   '/wassup-in-a-minute-ai',
+  '/in-this-town-ai-video',
   '/chipmunks-dance',
   '/jatayu-video-prompt',
   '/blog',
@@ -62,6 +63,7 @@ const LIMITED_STATIC_PATH_LOCALES: Record<string, readonly string[]> = {
   '/glow-stick-ai': [baseLocale],
   // Wassup in a Minute ships English editorial first.
   '/wassup-in-a-minute-ai': [baseLocale],
+  '/in-this-town-ai-video': [baseLocale],
   // 58th Floor ships English editorial first.
   '/58th-floor-ai-video': [baseLocale],
   // Chipmunks Dance ships English editorial first.

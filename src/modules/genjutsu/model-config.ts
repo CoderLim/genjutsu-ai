@@ -35,6 +35,7 @@ export const PRODUCT_GENJUTSU_MODEL_PROFILES: Partial<
   'can-i-ride-dance-ai': 'light',
   'gta-5-goodbye-ai-video': 'standard',
   'wassup-in-a-minute-ai': 'standard',
+  'in-this-town-ai-video': 'light',
 };
 
 export function getProductGenjutsuModelProfile(

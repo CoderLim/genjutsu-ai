@@ -216,6 +216,18 @@ import {
   Gta5GoodbyeAiVideoProviderBindingError,
 } from '@/modules/gta-5-goodbye-ai-video/provider';
 import {
+  assertInThisTownAiVideoInputs,
+  InThisTownAiVideoPreflightError,
+} from '@/modules/in-this-town-ai-video/assert';
+import {
+  IN_THIS_TOWN_AI_VIDEO_ASPECT_RATIO,
+  IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID,
+} from '@/modules/in-this-town-ai-video/constants';
+import {
+  assertInThisTownAiVideoProviderBinding,
+  InThisTownAiVideoProviderBindingError,
+} from '@/modules/in-this-town-ai-video/provider';
+import {
   assertSayItRightAiInputs,
   SayItRightAiPreflightError,
 } from '@/modules/say-it-right-ai/assert';
@@ -598,6 +610,15 @@ async function POST({ request }: { request: Request }) {
       assertColdplayKissCamInputs(taskOptions);
       assertColdplayKissCamProviderBinding(task.provider, task.model);
     }
+    if (product === IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID) {
+      if (!task) {
+        throw new InThisTownAiVideoPreflightError(
+          'In This Town AI Video generation must start from a saved attempt'
+        );
+      }
+      assertInThisTownAiVideoInputs(taskOptions);
+      assertInThisTownAiVideoProviderBinding(task.provider, task.model);
+    }
     if (product === GANGNAM_STYLE_AI_PRODUCT_ID) {
       if (!task) {
         throw new GangnamStyleAiPreflightError(
@@ -665,6 +686,7 @@ async function POST({ request }: { request: Request }) {
         product === FLYING_CAR_AI_PRODUCT_ID ||
         product === SHAN_SHEN_BU_PRODUCT_ID ||
         product === COLDPLAY_KISS_CAM_PRODUCT_ID ||
+        product === IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID ||
         product === GANGNAM_STYLE_AI_PRODUCT_ID ||
         product === GAS_STATION_DANCE_AI_PRODUCT_ID ||
         product === GLOW_STICK_AI_PRODUCT_ID ||
@@ -715,26 +737,28 @@ async function POST({ request }: { request: Request }) {
                                 ? SHAN_SHEN_BU_ASPECT_RATIO
                                 : product === COLDPLAY_KISS_CAM_PRODUCT_ID
                                   ? COLDPLAY_KISS_CAM_ASPECT_RATIO
-                                  : product === GANGNAM_STYLE_AI_PRODUCT_ID
-                                    ? GANGNAM_STYLE_AI_ASPECT_RATIO
-                                    : product ===
-                                        GAS_STATION_DANCE_AI_PRODUCT_ID
-                                      ? GAS_STATION_DANCE_AI_ASPECT_RATIO
-                                      : product === GLOW_STICK_AI_PRODUCT_ID
-                                        ? GLOW_STICK_AI_ASPECT_RATIO
-                                        : product ===
-                                            WASSUP_IN_A_MINUTE_AI_PRODUCT_ID
-                                          ? WASSUP_IN_A_MINUTE_AI_ASPECT_RATIO
+                                  : product === IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID
+                                    ? IN_THIS_TOWN_AI_VIDEO_ASPECT_RATIO
+                                    : product === GANGNAM_STYLE_AI_PRODUCT_ID
+                                      ? GANGNAM_STYLE_AI_ASPECT_RATIO
+                                      : product ===
+                                          GAS_STATION_DANCE_AI_PRODUCT_ID
+                                        ? GAS_STATION_DANCE_AI_ASPECT_RATIO
+                                        : product === GLOW_STICK_AI_PRODUCT_ID
+                                          ? GLOW_STICK_AI_ASPECT_RATIO
                                           : product ===
-                                              CHIPMUNKS_DANCE_PRODUCT_ID
-                                            ? CHIPMUNKS_DANCE_ASPECT_RATIO
+                                              WASSUP_IN_A_MINUTE_AI_PRODUCT_ID
+                                            ? WASSUP_IN_A_MINUTE_AI_ASPECT_RATIO
                                             : product ===
-                                                  ZOMBIE_HUG_PRODUCT_ID &&
-                                                isZombieHugAspectRatio(
-                                                  taskOptions?.aspectRatio
-                                                )
-                                              ? taskOptions.aspectRatio
-                                              : undefined;
+                                                CHIPMUNKS_DANCE_PRODUCT_ID
+                                              ? CHIPMUNKS_DANCE_ASPECT_RATIO
+                                              : product ===
+                                                    ZOMBIE_HUG_PRODUCT_ID &&
+                                                  isZombieHugAspectRatio(
+                                                    taskOptions?.aspectRatio
+                                                  )
+                                                ? taskOptions.aspectRatio
+                                                : undefined;
 
     if (isSeedanceFamilyProvider(target.provider) && !hasStorageInput(input)) {
       throw new Error(
@@ -920,7 +944,9 @@ async function POST({ request }: { request: Request }) {
         error instanceof ShanShenBuPreflightError ||
         error instanceof ShanShenBuProviderBindingError ||
         error instanceof ColdplayKissCamPreflightError ||
+        error instanceof InThisTownAiVideoPreflightError ||
         error instanceof ColdplayKissCamProviderBindingError ||
+        error instanceof InThisTownAiVideoProviderBindingError ||
         error instanceof GangnamStyleAiPreflightError ||
         error instanceof GangnamStyleAiProviderBindingError ||
         error instanceof GasStationDanceAiPreflightError ||

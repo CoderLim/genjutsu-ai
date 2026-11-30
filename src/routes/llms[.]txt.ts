@@ -45,6 +45,12 @@ const STATIC_PAGES: { path: string; title: string; description: string }[] = [
       '1–3 photo hillside sway AI video generator (sparse left/center/right slots, fixed outdoor template)',
   },
   {
+    path: '/in-this-town-ai-video',
+    title: 'In This Town AI Video Generator',
+    description:
+      'Two-photo Huss Huss Huss studio dance with a fixed vertical template.',
+  },
+  {
     path: '/chipmunks-dance',
     title: 'Chipmunks Dance',
     description:
