@@ -64,7 +64,11 @@ import {
 } from '@/modules/genjutsu/storage';
 import { GLOW_STICK_AI_PRODUCT_ID } from '@/modules/glow-stick-ai/constants';
 import { GTA_5_GOODBYE_AI_VIDEO_PRODUCT_ID } from '@/modules/gta-5-goodbye-ai-video/constants';
-import { IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID } from '@/modules/in-this-town-ai-video/constants';
+import {
+  IN_THIS_TOWN_AI_VIDEO_DEFAULT_CAST_MODE,
+  IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID,
+  isInThisTownAiVideoCastMode,
+} from '@/modules/in-this-town-ai-video/constants';
 import { SAY_IT_RIGHT_AI_PRODUCT_ID } from '@/modules/say-it-right-ai/constants';
 import { SHAN_SHEN_BU_PRODUCT_ID } from '@/modules/shan-shen-bu/constants';
 import { SMALLTOWN_PRODUCT_ID } from '@/modules/smalltown-boy-dance/constants';
@@ -166,7 +170,11 @@ async function POST({ request }: { request: Request }) {
                   : product === COLDPLAY_KISS_CAM_PRODUCT_ID
                     ? getColdplayKissCamTemplateVideoKey()
                     : product === IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID
-                      ? getInThisTownAiVideoTemplateVideoKey()
+                      ? getInThisTownAiVideoTemplateVideoKey(
+                          isInThisTownAiVideoCastMode(currentOptions?.preset)
+                            ? currentOptions.preset
+                            : IN_THIS_TOWN_AI_VIDEO_DEFAULT_CAST_MODE
+                        )
                       : product === GANGNAM_STYLE_AI_PRODUCT_ID
                         ? getGangnamStyleAiTemplateVideoKey()
                         : product === GAS_STATION_DANCE_AI_PRODUCT_ID

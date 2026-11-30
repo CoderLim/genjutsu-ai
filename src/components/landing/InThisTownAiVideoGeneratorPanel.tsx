@@ -15,15 +15,18 @@ import { useSession } from '@/core/auth/client';
 import { estimateGenjutsuCreditsForProvider } from '@/modules/genjutsu/pricing';
 import type { GenjutsuProvider } from '@/modules/genjutsu/types';
 import {
+  getInThisTownAiVideoPrompt,
+  getInThisTownAiVideoTemplateDisplayPath,
+  getInThisTownAiVideoTemplateDurationSeconds,
+  getInThisTownAiVideoTemplatePosterPath,
   IN_THIS_TOWN_AI_VIDEO_ASPECT_RATIO,
-  IN_THIS_TOWN_AI_VIDEO_DEFAULT_PROMPT,
+  IN_THIS_TOWN_AI_VIDEO_CAST_MODES,
+  IN_THIS_TOWN_AI_VIDEO_DEFAULT_CAST_MODE,
   IN_THIS_TOWN_AI_VIDEO_DEFAULT_RESOLUTION,
   IN_THIS_TOWN_AI_VIDEO_MODE,
   IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID,
   IN_THIS_TOWN_AI_VIDEO_RESOLUTIONS,
-  IN_THIS_TOWN_AI_VIDEO_TEMPLATE_DISPLAY_PATH,
-  IN_THIS_TOWN_AI_VIDEO_TEMPLATE_DURATION_SECONDS,
-  IN_THIS_TOWN_AI_VIDEO_TEMPLATE_POSTER_PATH,
+  type InThisTownAiVideoCastMode,
   type InThisTownAiVideoResolution,
 } from '@/modules/in-this-town-ai-video/constants';
 import { ApiError, apiGet, apiPost, uploadToSignedUrl } from '@/lib/api-client';
@@ -155,14 +158,17 @@ function SegmentButton({
   selected,
   onClick,
   children,
+  disabled,
 }: {
   selected: boolean;
   onClick: () => void;
   children: ReactNode;
+  disabled?: boolean;
 }) {
   return (
     <button
       type="button"
+      disabled={disabled}
       onClick={onClick}
       className={cn(
         'relative flex h-7 min-w-0 flex-1 items-center justify-center overflow-visible rounded-[9px] px-2 text-[13px] font-medium transition-all duration-200',
@@ -385,6 +391,9 @@ export function InThisTownAiVideoGeneratorPanel({
 }) {
   const { data: session, isPending: sessionPending } = useSession();
   const creditsQuery = useUserCredits(Boolean(session?.user));
+  const [castMode, setCastMode] = useState<InThisTownAiVideoCastMode>(
+    IN_THIS_TOWN_AI_VIDEO_DEFAULT_CAST_MODE
+  );
   const [leftPhoto, setLeftPhoto] = useState<MediaItem | null>(null);
   const [rightPhoto, setRightPhoto] = useState<MediaItem | null>(null);
   const [resolution, setResolution] = useState<InThisTownAiVideoResolution>(
@@ -418,11 +427,11 @@ export function InThisTownAiVideoGeneratorPanel({
     return estimateGenjutsuCreditsForProvider({
       provider: creditProvider,
       model: creditModel,
-      durationSeconds: IN_THIS_TOWN_AI_VIDEO_TEMPLATE_DURATION_SECONDS,
+      durationSeconds: getInThisTownAiVideoTemplateDurationSeconds(castMode),
       resolution,
       aspectRatio: IN_THIS_TOWN_AI_VIDEO_ASPECT_RATIO,
     });
-  }, [creditProvider, creditModel, resolution]);
+  }, [castMode, creditProvider, creditModel, resolution]);
 
   const previewEstimatedCredits = useMemo(() => {
     return estimateGenjutsuCreditsForProvider({
@@ -562,6 +571,13 @@ export function InThisTownAiVideoGeneratorPanel({
       if (current) URL.revokeObjectURL(current.url);
       return null;
     });
+  };
+
+  const setCastModeSafe = (next: InThisTownAiVideoCastMode) => {
+    setCastMode(next);
+    if (next === 'solo') {
+      clearSlot('right');
+    }
   };
 
   const pollGeneration = useCallback(
@@ -729,8 +745,12 @@ export function InThisTownAiVideoGeneratorPanel({
       toast.error(m['site.generator.image_preparing']());
       return;
     }
-    if (!leftPhoto || !rightPhoto) {
-      toast.error('Upload both reference photos.');
+    if (!leftPhoto || (castMode === 'duo' && !rightPhoto)) {
+      toast.error(
+        castMode === 'duo'
+          ? 'Upload both reference photos.'
+          : 'Upload a reference photo.'
+      );
       return;
     }
 
@@ -751,7 +771,7 @@ export function InThisTownAiVideoGeneratorPanel({
         : `gen-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
     setGenerationId(id);
     const runId = ++generationRunRef.current;
-    const prompt = IN_THIS_TOWN_AI_VIDEO_DEFAULT_PROMPT;
+    const prompt = getInThisTownAiVideoPrompt(castMode);
 
     try {
       await apiPost('/api/genjutsu/attempt', {
@@ -768,10 +788,10 @@ export function InThisTownAiVideoGeneratorPanel({
         let durationSeconds: number;
         try {
           clipFile = await trimVideoToFile({
-            sourceUrl: IN_THIS_TOWN_AI_VIDEO_TEMPLATE_DISPLAY_PATH,
+            sourceUrl: getInThisTownAiVideoTemplateDisplayPath(castMode),
             startSeconds: 0,
             endSeconds: PREVIEW_DURATION_SECONDS,
-            fileName: 'in-this-town-ai-video-preview.mp4',
+            fileName: `in-this-town-ai-video-${castMode}-preview.mp4`,
             accurate: true,
           });
           durationSeconds = await readLocalVideoDurationSeconds(clipFile);
@@ -788,10 +808,16 @@ export function InThisTownAiVideoGeneratorPanel({
         ) {
           throw new Error(m['site.generator.preview_trim_failed']());
         }
-        media = [clipFile, leftPhoto.file, rightPhoto.file];
+        media =
+          castMode === 'duo' && rightPhoto
+            ? [clipFile, leftPhoto.file, rightPhoto.file]
+            : [clipFile, leftPhoto.file];
       } else {
-        // Server seals the fixed R2 template; client only uploads left + right.
-        media = [leftPhoto.file, rightPhoto.file];
+        // Server seals the fixed R2 template; client only uploads reference photo(s).
+        media =
+          castMode === 'duo' && rightPhoto
+            ? [leftPhoto.file, rightPhoto.file]
+            : [leftPhoto.file];
       }
       const contentTypes = media.map(
         (file, index) =>
@@ -807,6 +833,7 @@ export function InThisTownAiVideoGeneratorPanel({
           resolution: targetResolution,
           prompt,
           product: IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID,
+          preset: castMode,
           preview: isPreview || undefined,
           contentTypes,
           contentLengths,
@@ -957,7 +984,8 @@ export function InThisTownAiVideoGeneratorPanel({
   };
 
   const canGenerate =
-    Boolean(leftPhoto && rightPhoto) &&
+    Boolean(leftPhoto) &&
+    (castMode === 'solo' || Boolean(rightPhoto)) &&
     !busy &&
     !imagePrepare.isAnyPreparing &&
     !sessionPending;
@@ -966,10 +994,25 @@ export function InThisTownAiVideoGeneratorPanel({
     <div className="mx-auto w-full max-w-[1120px]">
       <div className="overflow-hidden rounded-[26px] border border-white/10 bg-[rgba(30,23,19,0.92)] shadow-[0_30px_90px_-30px_rgba(0,0,0,0.85)] backdrop-blur-2xl">
         <div className="grid gap-0 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="flex items-center justify-center border-b border-white/8 p-4 sm:p-5 lg:border-r lg:border-b-0">
+          <div className="flex flex-col items-center justify-center gap-3 border-b border-white/8 p-4 sm:p-5 lg:border-r lg:border-b-0">
+            <div className="flex w-full max-w-[240px] gap-2">
+              {IN_THIS_TOWN_AI_VIDEO_CAST_MODES.map((mode) => (
+                <SegmentButton
+                  key={mode}
+                  selected={castMode === mode}
+                  onClick={() => setCastModeSafe(mode)}
+                  disabled={busy}
+                >
+                  {mode === 'solo'
+                    ? m['site.caniride.cast_solo']()
+                    : m['site.caniride.cast_duo']()}
+                </SegmentButton>
+              ))}
+            </div>
             <FixedTemplatePreview
-              src={IN_THIS_TOWN_AI_VIDEO_TEMPLATE_DISPLAY_PATH}
-              poster={IN_THIS_TOWN_AI_VIDEO_TEMPLATE_POSTER_PATH}
+              key={castMode}
+              src={getInThisTownAiVideoTemplateDisplayPath(castMode)}
+              poster={getInThisTownAiVideoTemplatePosterPath(castMode)}
               className="relative mx-auto aspect-[9/16] max-h-[420px] w-full rounded-2xl border border-white/10"
               objectFit="contain"
               autoPlay
@@ -977,36 +1020,53 @@ export function InThisTownAiVideoGeneratorPanel({
             />
           </div>
 
-          <div className="flex items-center justify-center p-4 sm:p-5">
-            <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-3">
+          <div className="flex flex-col justify-center space-y-4 p-4 sm:p-5">
+            <p className="text-[11px] leading-5 text-white/42">
+              {castMode === 'duo'
+                ? 'Two photos replace the left and right studio dancers.'
+                : 'One photo replaces the dancer on the station platform.'}
+            </p>
+            <div
+              className={
+                castMode === 'duo'
+                  ? 'mx-auto grid w-full max-w-md grid-cols-2 gap-3'
+                  : 'mx-auto w-full max-w-xs'
+              }
+            >
               <div>
                 <p className="mb-2 text-xs font-medium tracking-wide text-white/45 uppercase">
-                  {'Left dancer'}
+                  {castMode === 'duo' ? 'Left dancer' : 'Dancer'}
                 </p>
                 <PhotoSlot
                   item={leftPhoto}
                   inputRef={leftInputRef}
                   disabled={busy}
-                  label={'Left dancer'}
-                  hint={'Person A · left in the opening shot'}
+                  label={castMode === 'duo' ? 'Left dancer' : 'Dancer'}
+                  hint={
+                    castMode === 'duo'
+                      ? 'Person A · left in the opening shot'
+                      : 'Full-body or knees-up works best'
+                  }
                   onPick={(file) => setSlotFile('left', file)}
                   onRemove={() => clearSlot('left')}
                 />
               </div>
-              <div>
-                <p className="mb-2 text-xs font-medium tracking-wide text-white/45 uppercase">
-                  {'Right dancer'}
-                </p>
-                <PhotoSlot
-                  item={rightPhoto}
-                  inputRef={rightInputRef}
-                  disabled={busy}
-                  label={'Right dancer'}
-                  hint={'Person B · right in the opening shot'}
-                  onPick={(file) => setSlotFile('right', file)}
-                  onRemove={() => clearSlot('right')}
-                />
-              </div>
+              {castMode === 'duo' ? (
+                <div>
+                  <p className="mb-2 text-xs font-medium tracking-wide text-white/45 uppercase">
+                    Right dancer
+                  </p>
+                  <PhotoSlot
+                    item={rightPhoto}
+                    inputRef={rightInputRef}
+                    disabled={busy}
+                    label="Right dancer"
+                    hint="Person B · right in the opening shot"
+                    onPick={(file) => setSlotFile('right', file)}
+                    onRemove={() => clearSlot('right')}
+                  />
+                </div>
+              ) : null}
             </div>
           </div>
         </div>

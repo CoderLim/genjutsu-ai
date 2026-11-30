@@ -228,10 +228,15 @@ import {
 } from '@/modules/gta-5-goodbye-ai-video/provider';
 import { isAllowedInThisTownAiVideoPrompt } from '@/modules/in-this-town-ai-video/assert';
 import {
+  getInThisTownAiVideoImageCount,
+  getInThisTownAiVideoPrompt,
   IN_THIS_TOWN_AI_VIDEO_ASPECT_RATIO,
+  IN_THIS_TOWN_AI_VIDEO_DEFAULT_CAST_MODE,
   IN_THIS_TOWN_AI_VIDEO_MODE,
   IN_THIS_TOWN_AI_VIDEO_PRODUCT_ID,
   IN_THIS_TOWN_AI_VIDEO_RESOLUTIONS,
+  isInThisTownAiVideoCastMode,
+  type InThisTownAiVideoCastMode,
 } from '@/modules/in-this-town-ai-video/constants';
 import {
   assertInThisTownAiVideoProviderBinding,
@@ -458,7 +463,23 @@ async function POST({ request }: { request: Request }) {
         status: 400,
       });
     }
-    const castDanceMode = deckHallsCastMode || canIRideCastMode || undefined;
+    const inThisTownCastMode: InThisTownAiVideoCastMode | null =
+      isInThisTownAiVideo
+        ? isInThisTownAiVideoCastMode(body.preset)
+          ? body.preset
+          : IN_THIS_TOWN_AI_VIDEO_DEFAULT_CAST_MODE
+        : null;
+    if (
+      isInThisTownAiVideo &&
+      body.preset != null &&
+      !isInThisTownAiVideoCastMode(body.preset)
+    ) {
+      return respErr('In This Town AI Video cast must be solo or duo', {
+        status: 400,
+      });
+    }
+    const castDanceMode =
+      deckHallsCastMode || canIRideCastMode || inThisTownCastMode || undefined;
     // Tiny Desk / Wassup allow variable cast sizes; other fixed templates are exact.
     const fixedTemplateImageCount =
       isTinyDeskAi || isWassupInAMinuteAi
@@ -467,11 +488,13 @@ async function POST({ request }: { request: Request }) {
           ? getDeckTheHallsDanceAiImageCount(deckHallsCastMode)
           : isCanIRideDanceAi && canIRideCastMode
             ? getCanIRideDanceAiImageCount(canIRideCastMode)
-            : isSingleImageProduct
-              ? FIXED_TEMPLATE_SINGLE_IMAGE_COUNT
-              : isTripleImageProduct
-                ? FIXED_TEMPLATE_TRIPLE_IMAGE_COUNT
-                : FIXED_TEMPLATE_DUAL_IMAGE_COUNT;
+            : isInThisTownAiVideo && inThisTownCastMode
+              ? getInThisTownAiVideoImageCount(inThisTownCastMode)
+              : isSingleImageProduct
+                ? FIXED_TEMPLATE_SINGLE_IMAGE_COUNT
+                : isTripleImageProduct
+                  ? FIXED_TEMPLATE_TRIPLE_IMAGE_COUNT
+                  : FIXED_TEMPLATE_DUAL_IMAGE_COUNT;
 
     if (mode !== 'motion-transfer' && mode !== 'objects-swap') {
       return respErr('Invalid Genjutsu mode', { status: 400 });
@@ -841,6 +864,16 @@ async function POST({ request }: { request: Request }) {
         }
       );
     }
+    if (
+      isInThisTownAiVideo &&
+      inThisTownCastMode &&
+      prompt !== getInThisTownAiVideoPrompt(inThisTownCastMode)
+    ) {
+      return respErr(
+        'In This Town AI Video prompt does not match the selected cast mode',
+        { status: 400 }
+      );
+    }
     if (isZombieHug && mode !== ZOMBIE_HUG_MODE) {
       return respErr('Zombie Hug only supports objects-swap', { status: 400 });
     }
@@ -1058,11 +1091,13 @@ async function POST({ request }: { request: Request }) {
             ? getDeckTheHallsDanceAiImageCount(deckHallsCastMode)
             : isCanIRideDanceAi && canIRideCastMode
               ? getCanIRideDanceAiImageCount(canIRideCastMode)
-              : isSingleImageProduct
-                ? 1
-                : isTripleImageProduct
-                  ? 3
-                  : 2;
+              : isInThisTownAiVideo && inThisTownCastMode
+                ? getInThisTownAiVideoImageCount(inThisTownCastMode)
+                : isSingleImageProduct
+                  ? 1
+                  : isTripleImageProduct
+                    ? 3
+                    : 2;
       const previewUploadCount = previewImageCount + 1;
       if (isTinyDeskAi) {
         if (
@@ -1188,7 +1223,10 @@ async function POST({ request }: { request: Request }) {
                 : isColdplayKissCam
                   ? getColdplayKissCamTemplateVideoKey()
                   : isInThisTownAiVideo
-                    ? getInThisTownAiVideoTemplateVideoKey()
+                    ? getInThisTownAiVideoTemplateVideoKey(
+                        inThisTownCastMode ||
+                          IN_THIS_TOWN_AI_VIDEO_DEFAULT_CAST_MODE
+                      )
                     : isZombieHug
                       ? getZombieHugTemplateVideoKey(zombieAspectRatio!)
                       : isGangnamStyleAi
@@ -1234,7 +1272,9 @@ async function POST({ request }: { request: Request }) {
         } else if (isColdplayKissCam) {
           await ensureColdplayKissCamTemplateInR2();
         } else if (isInThisTownAiVideo) {
-          await ensureInThisTownAiVideoTemplateInR2();
+          await ensureInThisTownAiVideoTemplateInR2(
+            inThisTownCastMode || IN_THIS_TOWN_AI_VIDEO_DEFAULT_CAST_MODE
+          );
         } else if (isZombieHug) {
           await ensureZombieHugTemplateInR2(zombieAspectRatio!);
         } else if (isGangnamStyleAi) {

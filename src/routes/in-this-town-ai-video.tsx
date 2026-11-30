@@ -8,8 +8,9 @@ import {
 } from '@/modules/genjutsu/pricing';
 import {
   IN_THIS_TOWN_AI_VIDEO_ASPECT_RATIO,
-  IN_THIS_TOWN_AI_VIDEO_TEMPLATE_DURATION_SECONDS,
-  IN_THIS_TOWN_AI_VIDEO_TEMPLATE_POSTER_PATH,
+  IN_THIS_TOWN_AI_VIDEO_DUO_TEMPLATE_DURATION_SECONDS,
+  IN_THIS_TOWN_AI_VIDEO_DUO_TEMPLATE_POSTER_PATH,
+  IN_THIS_TOWN_AI_VIDEO_SOLO_TEMPLATE_DURATION_SECONDS,
 } from '@/modules/in-this-town-ai-video/constants';
 import { resolveInThisTownAiVideoProviderTarget } from '@/modules/in-this-town-ai-video/provider';
 import { absoluteUrl, localeLinks, socialMeta } from '@/lib/seo';
@@ -22,24 +23,24 @@ import { SeoJsonLd } from '@/components/seo-json-ld';
 const PATH = '/in-this-town-ai-video';
 const TITLE = 'In This Town AI Video Generator — Make Your Own Dance Cut';
 const DESCRIPTION =
-  'Remake the In This Town / Huss Huss Huss trend with two photos and a ready-made studio dance template, or explore your own gym clip. Credits, no subscription.';
-const POSTER = IN_THIS_TOWN_AI_VIDEO_TEMPLATE_POSTER_PATH;
+  'Remake the In This Town / Huss Huss Huss trend with 1 or 2 photos: switch Solo station or Duo studio templates on one page. Credits, no subscription.';
+const POSTER = IN_THIS_TOWN_AI_VIDEO_DUO_TEMPLATE_POSTER_PATH;
 const steps = [
   {
-    name: 'Open the fixed dance template',
-    text: 'The vertical Huss Huss Huss studio dance is already loaded. You do not need to find or upload the original clip.',
+    name: 'Choose Solo or Duo',
+    text: 'Duo loads the Huss Huss Huss studio dance (default). Solo loads the station-platform dance. You do not need to find or upload the original clip.',
   },
   {
-    name: 'Add two authorized photos',
-    text: 'Choose one clear photo for each adult dancer. Full-body or knees-up photos with even light work best.',
+    name: 'Add authorized photo(s)',
+    text: 'Duo needs two adult photos (left and right dancers). Solo needs one. Full-body or knees-up photos with even light work best.',
   },
   {
-    name: 'Match the two roles',
-    text: 'The left slot replaces the dancer on the left in the opening shot; the right slot replaces the other dancer. The mapping stays the same throughout the clip.',
+    name: 'Confirm the role mapping',
+    text: 'In Duo, left replaces the left dancer and right replaces the other. In Solo, your photo replaces the single station dancer for the whole clip.',
   },
   {
     name: 'Choose resolution and generate',
-    text: 'Start with 480p or choose 720p. Review the credit estimate before submitting. The output follows the fixed vertical template.',
+    text: 'Start with 480p or choose 720p. Review the credit estimate before submitting. The output follows the selected vertical template.',
   },
   {
     name: 'Download and share responsibly',
@@ -55,21 +56,25 @@ const faqs = [
   {
     question: 'Can I make it from one photo?',
     answer:
-      'The preset above needs two photos. For a one-photo gym animation, use Image to Video and describe the curl; precise lip sync is not guaranteed.',
+      'Yes. Switch the generator to Solo for the station-platform template. Duo still needs two photos. For a one-photo gym lip-sync animation, use Image to Video; precise lip sync is not guaranteed.',
+  },
+  {
+    question: 'What is the difference between Solo and Duo?',
+    answer:
+      'Duo is the two-person studio dance (homepage Huss Huss Huss AI card). Solo is a one-person station-platform dance on the same landing page.',
   },
   {
     question: 'Do I need the original TikTok clip?',
     answer:
-      'No. The Huss Huss Huss studio dance template is already loaded. For a custom gym remake, use a clip you have the rights to use in the homepage generator.',
+      'No. Both fixed templates are already loaded. For a custom gym remake, use a clip you have the rights to use in the homepage generator.',
   },
   {
     question: 'How long is the result?',
-    answer:
-      'The fixed template is about 16.6 seconds. The actual output may vary slightly.',
+    answer: `Duo is about ${IN_THIS_TOWN_AI_VIDEO_DUO_TEMPLATE_DURATION_SECONDS.toFixed(1)} seconds. Solo is about ${IN_THIS_TOWN_AI_VIDEO_SOLO_TEMPLATE_DURATION_SECONDS.toFixed(1)} seconds. The actual output may vary slightly.`,
   },
   {
     question: 'Is the output vertical?',
-    answer: 'Yes, the fixed template is 9:16. Choose 480p or 720p.',
+    answer: 'Yes, both fixed templates are 9:16. Choose 480p or 720p.',
   },
   {
     question: 'Does the download include the trend audio?',
@@ -79,13 +84,13 @@ const faqs = [
   {
     question: 'Why does my version not look like the gym clip I saw?',
     answer:
-      'This preset follows a two-person studio dance, not the gym lip-sync scene. For a gym version, bring your own authorized clip to Objects Swap or animate a photo in Image to Video.',
+      'Neither fixed preset is the gym lip-sync scene. Duo is a studio dance; Solo is a station dance. For a gym version, bring your own authorized clip to the homepage generator or animate a photo in Image to Video.',
   },
   {
     question:
       'Is this the same as the Huss Huss Huss template on your homepage?',
     answer:
-      'Yes. The homepage card opens this dedicated two-person studio dance generator.',
+      'The homepage card opens this page on Duo (two-person studio). You can switch to Solo here for the one-photo station template.',
   },
   {
     question: 'Do I need everyone’s permission?',
@@ -122,7 +127,7 @@ function Page() {
     estimateGenjutsuCreditsForProvider({
       provider: creditProvider,
       model: creditModel,
-      durationSeconds: IN_THIS_TOWN_AI_VIDEO_TEMPLATE_DURATION_SECONDS,
+      durationSeconds: IN_THIS_TOWN_AI_VIDEO_DUO_TEMPLATE_DURATION_SECONDS,
       resolution,
       aspectRatio: IN_THIS_TOWN_AI_VIDEO_ASPECT_RATIO,
     });
@@ -200,12 +205,13 @@ function Page() {
             In This Town AI Video Generator
           </h1>
           <p className="text-muted-foreground mx-auto mt-5 max-w-3xl text-base leading-7 sm:text-lg">
-            Make your own Huss Huss Huss studio dance cut. Add two photos, keep
-            the choreography, and turn yourself and a friend into the dancers.
-            No editing timeline.
+            Make your own Huss Huss Huss cut. Default Duo swaps two studio
+            dancers; switch to Solo for the station-platform dance with one
+            photo. No editing timeline.
           </p>
           <p className="text-muted-foreground mx-auto mt-3 text-sm">
-            2 photos · 9:16 · ~16.6 seconds · 480p or 720p · one-time credits
+            1 or 2 photos · 9:16 · Solo/Duo templates · 480p or 720p · one-time
+            credits
           </p>
           <div id="generator" className="mt-8 scroll-mt-24 text-left sm:mt-10">
             <InThisTownAiVideoGeneratorPanel
@@ -216,9 +222,9 @@ function Page() {
           <aside className="border-border bg-muted/30 mx-auto mt-6 max-w-5xl rounded-xl border p-5 text-left text-sm leading-7">
             <strong>What this page does — and doesn't</strong>
             <p className="text-muted-foreground mt-2">
-              This preset is a two-person studio dance, not a one-photo gym
-              lip-sync preset. If you want the empty-court or dumbbell version,
-              bring your own authorized motion clip to the{' '}
+              Duo is a two-person studio dance; Solo is a one-person station
+              dance. Neither is a gym lip-sync preset. For the empty-court or
+              dumbbell version, bring your own authorized motion clip to the{' '}
               <Link href="/" className="underline">
                 homepage generator
               </Link>
@@ -262,11 +268,16 @@ function Page() {
               </thead>
               <tbody className="text-muted-foreground">
                 <tr className="border-b">
-                  <td className="p-3">Fixed dance preset</td>
+                  <td className="p-3">Fixed Duo preset</td>
                   <td className="p-3">Two photos</td>
                   <td className="p-3">
                     Ready-made vertical studio choreography
                   </td>
+                </tr>
+                <tr className="border-b">
+                  <td className="p-3">Fixed Solo preset</td>
+                  <td className="p-3">One photo</td>
+                  <td className="p-3">Ready-made station-platform dance</td>
                 </tr>
                 <tr className="border-b">
                   <td className="p-3">Custom Objects Swap</td>
@@ -365,11 +376,11 @@ function Page() {
           <h2 className={heading}>What It Costs</h2>
           <div className={prose}>
             <p>
-              Credit packs are one-time purchases, not a subscription. The full
+              Credit packs are one-time purchases, not a subscription. The Duo
               preset estimate is {credits('480p')} credits at 480p or{' '}
-              {credits('720p')} credits at 720p. The composer shows your
-              estimate before submission and the server confirms the actual
-              charge.
+              {credits('720p')} credits at 720p; Solo may differ slightly with
+              its longer template. The composer shows your estimate before
+              submission and the server confirms the actual charge.
             </p>
           </div>
           <div className="mt-6 overflow-x-auto">

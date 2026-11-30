@@ -267,9 +267,13 @@ export const envConfigs: Record<string, string> = {
     procEnv.WASSUP_IN_A_MINUTE_AI_TEMPLATE_VIDEO_KEY ??
     'genjutsu/templates/wassup-in-a-minute-ai.mp4',
 
+  // In This Town AI Video (server-only). Duo studio + solo station R2 templates.
   in_this_town_ai_video_template_video_key:
     procEnv.IN_THIS_TOWN_AI_VIDEO_TEMPLATE_VIDEO_KEY ??
     'genjutsu/templates/in-this-town-ai-video.mp4',
+  in_this_town_ai_video_solo_template_video_key:
+    procEnv.IN_THIS_TOWN_AI_VIDEO_SOLO_TEMPLATE_VIDEO_KEY ??
+    'genjutsu/templates/in-this-town-ai-video-solo.mp4',
 
   // Burning Bridges AI (server-only). Fixed R2 template; client uploads one image.
   burning_bridges_ai_template_video_key:

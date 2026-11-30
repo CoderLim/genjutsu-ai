@@ -48,7 +48,7 @@ const STATIC_PAGES: { path: string; title: string; description: string }[] = [
     path: '/in-this-town-ai-video',
     title: 'In This Town AI Video Generator',
     description:
-      'Two-photo Huss Huss Huss studio dance with a fixed vertical template.',
+      '1–2 photo In This Town / Huss Huss Huss generator: Solo station or Duo studio fixed vertical templates.',
   },
   {
     path: '/chipmunks-dance',
