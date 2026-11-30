@@ -80,6 +80,18 @@ function GenjutsuPromptsPage() {
             .
           </p>
 
+          {getLocale() === 'en' && (
+            <p className="text-foreground/70 mx-auto mt-4 max-w-2xl text-center text-sm">
+              Choosing a mode for these prompts?{' '}
+              <Link
+                href="/blog/motion-transfer-vs-object-swap"
+                className="text-primary underline-offset-4 hover:underline"
+              >
+                Compare Motion Transfer and Object Swap.
+              </Link>
+            </p>
+          )}
+
           <div className="mt-14 flex justify-center">
             <Link
               href="/#hero-generator"

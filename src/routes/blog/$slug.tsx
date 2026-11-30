@@ -29,7 +29,7 @@ export const Route = createFileRoute('/blog/$slug')({
   head: ({ loaderData }) => {
     if (!loaderData) return {};
     const { locale, post } = loaderData;
-    const title = `${post.title} | ${envConfigs.app_name}`;
+    const title = post.seoTitle ?? `${post.title} | ${envConfigs.app_name}`;
     // A locale-specific URL can show fallback English content, but that is
     // not a translated article and must not be declared as one to crawlers.
     const availableLocales =
@@ -80,6 +80,49 @@ export const Route = createFileRoute('/blog/$slug')({
             },
           }),
         },
+        {
+          type: 'application/ld+json',
+          children: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: absoluteUrl('/'),
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Blog',
+                item: absoluteUrl('/blog'),
+              },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: post.title,
+                item: canonical,
+              },
+            ],
+          }),
+        },
+        ...(post.faq?.length
+          ? [
+              {
+                type: 'application/ld+json',
+                children: JSON.stringify({
+                  '@context': 'https://schema.org',
+                  '@type': 'FAQPage',
+                  mainEntity: post.faq.map(({ question, answer }) => ({
+                    '@type': 'Question',
+                    name: question,
+                    acceptedAnswer: { '@type': 'Answer', text: answer },
+                  })),
+                }),
+              },
+            ]
+          : []),
       ],
     };
   },

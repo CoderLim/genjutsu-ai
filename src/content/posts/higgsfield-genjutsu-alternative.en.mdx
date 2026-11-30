@@ -1,16 +1,39 @@
 export const meta = {
   title:
     'Higgsfield Genjutsu Alternative: Motion Transfer & Object Swap Without a Subscription',
+  seo_title: 'Higgsfield Genjutsu Alternative — Prepaid Credits | Genjutsu AI',
   description:
     'Looking for a Higgsfield Genjutsu alternative? Compare workflows, pricing, limitations, and how to try Motion Transfer or Object Swap with prepaid credits.',
   created_at: '2026-10-08',
   author_name: 'Genjutsu AI Team',
-  image: '/screenshot1.png',
+  image: '/imgs/blog/higgsfield-genjutsu-alternative-cover.webp',
+  faq: [
+    {
+      question: 'Do I need a Higgsfield subscription?',
+      answer:
+        'No. GenjutsuAI.net offers its own prepaid-credit checkout for supported Genjutsu workflows.',
+    },
+    {
+      question: 'Is GenjutsuAI.net an official Higgsfield website?',
+      answer:
+        'No. It is an independent website using Higgsfield Genjutsu technology.',
+    },
+    {
+      question: 'Is Motion Transfer the same as Object Swap?',
+      answer:
+        'No. Motion Transfer prioritizes motion reuse, while Object Swap targets particular elements in a shot. See the full Motion Transfer vs Object Swap comparison on the blog.',
+    },
+    {
+      question: 'Will the output always match the original camera movement?',
+      answer:
+        'That is the goal of the workflow, but results vary with your source video, reference materials, and requested edit. Review outputs before using them in production.',
+    },
+  ],
 };
 
 If you searched for a **Higgsfield Genjutsu alternative**, you probably want one thing: to edit an existing video without recreating its timing, movement, and camera work from scratch. You may also want to avoid paying for a whole creative suite when you only need a handful of video edits.
 
-[Genjutsu AI](https://genjutsuai.net/) offers a focused, browser-based way to access Higgsfield Genjutsu workflows with **one-time prepaid credits** instead of a recurring subscription. It is an independent website powered by the Higgsfield Genjutsu model, **not** Higgsfield's official product.
+[Genjutsu AI](/) offers a focused, browser-based way to access Higgsfield Genjutsu workflows with **one-time prepaid credits** instead of a recurring subscription. It is an independent website powered by the Higgsfield Genjutsu model, **not** Higgsfield's official product.
 
 ## What does Higgsfield Genjutsu do?
 
@@ -129,7 +152,7 @@ Convert a short clip into an illustrated, cinematic, or vintage-looking treatmen
 
 ## How to get started
 
-1. Open the [Genjutsu AI video generator](https://genjutsuai.net/).
+1. Open the [Genjutsu AI video generator](/#hero-generator).
 2. Upload your original video. The main generator accepts **4–30-second** clips.
 3. Choose **Motion Transfer** or **Objects Swap**.
 4. Add suitable reference images if needed, and write a specific instruction.
@@ -152,28 +175,22 @@ GenjutsuAI.net is a **paid, credit-based service**. You can explore the editor w
 
 There is no honest universal answer to which site is cheaper. Compare your expected number of clips, the cost shown before generation, and whether you need the broader features available through Higgsfield.
 
-See the current [credit options](https://genjutsuai.net/pricing) before making a purchase.
+See the current [credit options](/pricing) before making a purchase.
 
 ## Frequently asked questions
 
-### Do I need a Higgsfield subscription?
+{meta.faq.map(({question, answer}) => (
 
-No. GenjutsuAI.net offers its own prepaid-credit checkout for supported Genjutsu workflows.
+  <section key={question}>
+    <h3 className="mt-4 mb-1.5 font-semibold">{question}</h3>
+    <p className="mt-2 leading-7">{answer}</p>
+  </section>
+))}
 
-### Is GenjutsuAI.net an official Higgsfield website?
-
-No. It is an independent website using Higgsfield Genjutsu technology.
-
-### Is Motion Transfer the same as Object Swap?
-
-No. Motion Transfer uses movement and timing as a guide for a broader visual transformation. Object Swap is aimed at replacing particular elements within the shot.
-
-### Will the output always match the original camera movement?
-
-That is the goal of the workflow, but results vary with your source video, reference materials, and requested edit. Review outputs before using them in production.
+For a deeper mode choice, see [Motion Transfer vs Object Swap](/blog/motion-transfer-vs-object-swap).
 
 ## Final thoughts
 
 If you need the full Higgsfield creative suite regularly, the official product may be a better fit. But if you primarily want to experiment with **Motion Transfer** and **Object Swap** on a few clips, a prepaid-credit workflow can be more convenient.
 
-[**Try Genjutsu AI — upload a video and see the estimated credit cost.**](https://genjutsuai.net/)
+[**Try Genjutsu AI — upload a video and see the estimated credit cost.**](/#hero-generator)

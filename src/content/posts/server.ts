@@ -3,6 +3,7 @@ import { createServerFn } from '@tanstack/react-start';
 import {
   getLocalPosts,
   loadLocalPost,
+  localPostToItem,
   mergePosts,
   type BlogPost,
   type BlogPostDetail,
@@ -74,15 +75,5 @@ export const getBlogPostFn = createServerFn()
 
     const mod = loadLocalPost(data.slug, data.locale);
     if (!mod) return null;
-    const meta = mod.meta;
-    return {
-      slug: data.slug,
-      title: meta.title,
-      description: meta.description,
-      image: meta.image,
-      createdAt: new Date(meta.created_at).toISOString(),
-      authorName: meta.author_name,
-      authorImage: meta.author_image,
-      source: 'local',
-    };
+    return localPostToItem(data.slug, mod.meta);
   });

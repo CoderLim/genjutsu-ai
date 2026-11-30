@@ -9,6 +9,7 @@ import {
 import { Link } from '@/core/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { m } from '@/paraglide/messages.js';
+import { getLocale } from '@/paraglide/runtime.js';
 import {
   GENJUTSU_CHANGE_EXAMPLES,
   GENJUTSU_CHANGE_ITEMS,
@@ -219,6 +220,16 @@ export function HowToUseGenerator({ className }: { className?: string }) {
                 <p className="text-foreground/70 mt-2 text-base leading-relaxed">
                   {HOWTO_COPY[index]?.description() ?? item.description}
                 </p>
+                {index === 1 && getLocale() === 'en' && (
+                  <p className="mt-2 text-sm">
+                    <Link
+                      href="/blog/motion-transfer-vs-object-swap"
+                      className="text-primary underline-offset-4 hover:underline"
+                    >
+                      Not sure which? Compare the two modes.
+                    </Link>
+                  </p>
+                )}
               </div>
             </li>
           ))}

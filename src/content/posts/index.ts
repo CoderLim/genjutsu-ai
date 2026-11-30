@@ -15,6 +15,7 @@ import { baseLocale } from '@/paraglide/runtime.js';
  */
 export const BLOG_POST_SLUGS: readonly string[] = [
   'higgsfield-genjutsu-alternative',
+  'motion-transfer-vs-object-swap',
   'how-to-make-bulin-47-ai-video',
   'how-to-make-rumpelstiltskin-ai-video',
   'how-to-make-burning-bridges-ai-video',
@@ -30,6 +31,8 @@ export type BlogPostMeta = {
   author_name?: string;
   author_image?: string;
   image?: string;
+  seo_title?: string;
+  faq?: { question: string; answer: string }[];
 };
 
 type PostModule = {
@@ -47,6 +50,8 @@ export type BlogPost = {
   authorName?: string;
   authorImage?: string;
   source: 'local' | 'db';
+  seoTitle?: string;
+  faq?: { question: string; answer: string }[];
 };
 
 export type BlogPostDetail = BlogPost & {
@@ -71,7 +76,7 @@ export function loadLocalPost(slug: string, locale: string): PostModule | null {
   );
 }
 
-function localPostToItem(slug: string, meta: BlogPostMeta): BlogPost {
+export function localPostToItem(slug: string, meta: BlogPostMeta): BlogPost {
   return {
     slug,
     title: meta.title,
@@ -81,6 +86,8 @@ function localPostToItem(slug: string, meta: BlogPostMeta): BlogPost {
     authorName: meta.author_name,
     authorImage: meta.author_image,
     source: 'local',
+    seoTitle: meta.seo_title,
+    faq: meta.faq,
   };
 }
 

@@ -1,0 +1,231 @@
+export const meta = {
+  title: 'Motion Transfer vs Object Swap: Which Genjutsu Mode to Use',
+  seo_title: 'Motion Transfer vs Object Swap — Which Genjutsu Mode?',
+  description:
+    'Motion transfer keeps the motion and rebuilds the scene; object swap keeps the scene and changes one thing. Compare both modes, limits, and credit costs.',
+  created_at: '2026-11-30',
+  author_name: 'Genjutsu AI Team',
+  image: '/imgs/blog/motion-transfer-vs-object-swap-cover.webp',
+  faq: [
+    {
+      question: 'Can I use both modes on the same clip?',
+      answer:
+        'Yes — run one, download the output, then run the second on that file. Do them as two separate generations, one problem per pass.',
+    },
+    {
+      question: 'Which mode is better for a product ad?',
+      answer:
+        'Object swap, if the shot itself is fine and only the product, packaging, or prop is wrong. Motion transfer, if the setting, era, or style also needs to change. For an ad that is already performing, object swap is the narrower change.',
+    },
+    {
+      question: 'Can I swap a face with these modes?',
+      answer:
+        'Both modes can be used to change a character, but they redraw the shot rather than performing a dedicated face swap. For a face-specific edit, use Video Face Swap for uploaded footage or Live Face Swap for real-time video.',
+    },
+    {
+      question: 'Will the camera movement match exactly?',
+      answer:
+        'The modes aim to preserve source motion and timing. They re-render the shot rather than compositing individual frames, so review the output, particularly on fast or partially hidden movement.',
+    },
+  ],
+};
+
+Genjutsu offers two ways to edit a reference video. This guide explains what each mode aims to change, which one your project needs, where both fall short, and what a run costs.
+
+## TL;DR
+
+- **Motion Transfer** uses the motion, camera path, and timing of your clip as a guide to rebuild the shot with a new subject, scene, or style.
+- **Object Swap** targets a specific element in the shot — a person, cup, package, product, or prop — while aiming to preserve the surrounding scene.
+- **Both modes redraw a clip you already have.** If you need a brand-new shot, a new script, or new spoken lines, neither is designed for that job.
+
+## What object swap does
+
+Object swap (the button reads **Objects Swap**) targets an element in the frame and aims to preserve the camera move, framing, timing, and surrounding scene.
+
+That element might be:
+
+- a product on a table or in someone's hand
+- packaging or a label
+- a prop — cup, vase, bottle, sign, phone
+- a car in a tracking shot
+- a garment or a character
+
+A working prompt from the site's own library: _"Replace the coffee cup on the table with a glowing crystal orb. Do not change the subject or camera path."_ One object, one clear instruction.
+
+<figure>
+  <img
+    src="/imgs/blog/motion-transfer-vs-object-swap-object.webp"
+    alt="Illustration of a coffee cup replaced by a glowing crystal orb in the same scene"
+    width="1200"
+    height="675"
+    loading="lazy"
+  />
+  <figcaption>
+    Object swap concept: change the cup while keeping the rest of the shot as
+    consistent as possible.
+  </figcaption>
+</figure>
+
+**Use it when** the take is already good and one thing in it needs to change. A product ad featuring last season's packaging is a good example: try replacing the package rather than reshooting the ad.
+
+## What motion transfer does
+
+Motion transfer reads movement from your reference clip — body movement, camera path, pacing — and uses it as a guide for a rebuilt shot. It can change the subject, scene, style, or surroundings while aiming to retain the movement and beat.
+
+Examples from the prompt library:
+
+- _"Keep the same subject. Change the living room to a rainy Tokyo alley at night. Preserve framing and head turns."_
+- _"Keep the same subject. Change the daytime street to a cyberpunk night with neon signs. Preserve handheld camera movement and timing."_
+- _"Restyle the clip as anime illustration. Keep the same subject and motion — change only the art style."_
+
+<figure>
+  <img
+    src="/imgs/blog/motion-transfer-vs-object-swap-motion.webp"
+    alt="Illustration of a matching pose and composition in a living room and a rainy neon-lit Tokyo alley"
+    width="1200"
+    height="675"
+    loading="lazy"
+  />
+  <figcaption>
+    Motion transfer concept: reuse the source movement in a new setting.
+  </figcaption>
+</figure>
+
+**Use it when** the motion is the asset. A trend clip, a dance or a camera move you want to reuse, a location you cannot afford to shoot, or a style you want to test on footage you already own.
+
+The distinction: motion transfer prioritizes motion reuse; object swap prioritizes a targeted replacement. Both can change a character, depending on the task and references.
+
+## Which mode do I need?
+
+<div className="border-border my-6 overflow-x-auto rounded-xl border">
+  <table className="w-full min-w-[620px] border-collapse text-left text-sm">
+    <thead className="bg-muted">
+      <tr>
+        <th scope="col" className="p-3">
+          What you are trying to do
+        </th>
+        <th scope="col" className="p-3">
+          Use
+        </th>
+        <th scope="col" className="p-3">
+          Why
+        </th>
+      </tr>
+    </thead>
+    <tbody className="[&_td]:border-border [&_td]:border-t [&_td]:p-3 [&_td]:align-top">
+      <tr>
+        <td>Recreate a trend clip or dance with my own subject</td>
+        <td>
+          <strong>Motion Transfer</strong>
+        </td>
+        <td>
+          Reuse the trend's motion and timing; object swap is also worth trying
+          for a targeted character replacement.
+        </td>
+      </tr>
+      <tr>
+        <td>Change the location, era, or style of an existing clip</td>
+        <td>
+          <strong>Motion Transfer</strong>
+        </td>
+        <td>Motion is the guide for the broader transformation.</td>
+      </tr>
+      <tr>
+        <td>Put my product into a shot featuring a different product</td>
+        <td>
+          <strong>Object Swap</strong>
+        </td>
+        <td>Replace the product while aiming to retain the shot.</td>
+      </tr>
+      <tr>
+        <td>Replace packaging, a label, a prop, or a car</td>
+        <td>
+          <strong>Object Swap</strong>
+        </td>
+        <td>The edit targets an in-frame element.</td>
+      </tr>
+      <tr>
+        <td>Change an outfit but keep the same blocking and movement</td>
+        <td>
+          <strong>Either</strong>
+        </td>
+        <td>
+          Start with object swap if the shot is fine; motion transfer may
+          reinterpret the take.
+        </td>
+      </tr>
+      <tr>
+        <td>Add new spoken lines or a voice-over</td>
+        <td>
+          <strong>Neither</strong>
+        </td>
+        <td>New dialogue is a different job.</td>
+      </tr>
+      <tr>
+        <td>
+          Restyle a clip as anime or film-look without changing who is in it
+        </td>
+        <td>
+          <strong>Motion Transfer</strong>
+        </td>
+        <td>
+          Use the original subject and timing as guides while changing the
+          visual style.
+        </td>
+      </tr>
+      <tr>
+        <td>Generate from text without a source clip</td>
+        <td>
+          <strong>Neither</strong>
+        </td>
+        <td>These are video-to-video modes, not text-to-video.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+If the shot is fine and you only need one replacement, start with object swap. A broader transformation gives the model more room to drift.
+
+## Where both modes fall short
+
+It is worth knowing the edges before spending credits.
+
+- **Fast, blurry, or heavily occluded motion is genuinely hard.** A hand crossing the frame, a whip pan, or someone walking behind the subject leaves the model less information. Slower, cleaner, well-lit footage is a better starting point.
+- **Object swap needs the object to be visible and describable.** Small or obscured objects are harder to replace convincingly.
+- **Reference images have to match the job.** The generator accepts up to 8 reference images. A product photo from a completely different angle can fight the clip. Matching angles, lighting, and a clean background often help.
+- **Source clips run 4–30 seconds in the generator.** Longer footage has to be cut into takes first; available output length depends on the selected settings.
+- **Output options include 480p, 720p, and 1080p.** Check the generator for available settings. Higher resolution and longer clips can cost more.
+- **Neither mode is a frame-accurate retoucher.** You are asking for a re-render of the take, not a surgical edit to one frame.
+- **Dedicated face swapping is a different job.** For face-specific edits, see [Video Face Swap](/video-face-swap) for uploaded clips or [Live Face Swap](/live-face-swap) for real-time video.
+
+## Combining them, and what a run costs
+
+The two modes are not mutually exclusive across a workflow; the order depends on what needs to change.
+
+A useful starting sequence for product content:
+
+1. **Motion transfer first**, if the location or visual style is wrong. Get the setting and look right.
+2. **Object swap second**, on the output, to replace the product, packaging, or prop.
+3. **Review the result before another pass.** If the style still needs work, consider a separate pass, bearing in mind that it can alter the product again.
+
+Each generation has a cost and can introduce drift. Separate passes can make failures easier to diagnose, but a single generation may be better if it already produces the result you need.
+
+**Cost.** Genjutsu runs on one-time credit packs, not a subscription: $4.99 for 400 credits, $9.99 for 850, $19.99 for 1,750, and $39.99 for 3,600. The [pricing page](/pricing) gives representative credit estimates for both Motion Transfer and Object Swap, including a representative 5-second 720p run at 579 credits as of November 2026. With no existing balance, the $4.99 Starter pack would not cover this example, while the $9.99 Creator pack would. The actual estimate depends on the generation settings. Check the required credits shown in the generator before you submit rather than budgeting from a fixed example.
+
+## FAQ
+
+{meta.faq.map(({question, answer}) => (
+
+  <section key={question}>
+    <h3 className="mt-4 mb-1.5 font-semibold">{question}</h3>
+    <p className="mt-2 leading-7">{answer}</p>
+  </section>
+))}
+
+For dedicated face editing, see [Video Face Swap](/video-face-swap) or [Live Face Swap](/live-face-swap).
+
+---
+
+Ready to try it? Pick **Motion Transfer** or **Objects Swap** on the [generator](/#hero-generator), upload a clip, and describe the result you want. If you are still choosing a trend to recreate, the [Genjutsu prompt library](/genjutsu-prompts) has ready-made starting points.
+
+_Last updated: November 2026._
