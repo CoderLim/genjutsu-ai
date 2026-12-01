@@ -278,7 +278,7 @@ export function ColdplayKissCamSeoSections() {
           <p className="mt-3 max-w-3xl text-sm leading-7 text-white/45">
             {m['site.kisscam.seo.more_intro_before']()}{' '}
             <Link
-              href="/"
+              href="/ai-video-templates"
               className="font-medium text-[rgb(220,155,99)] underline-offset-4 hover:underline"
             >
               {m['site.kisscam.seo.link_templates']()}

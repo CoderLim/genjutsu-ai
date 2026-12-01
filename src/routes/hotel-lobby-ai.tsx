@@ -14,6 +14,11 @@ import { absoluteUrl, localeLinks, socialMeta } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { HotelLobbyGeneratorPanel } from '@/components/landing/HotelLobbyGeneratorPanel';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
+import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 
 const FAQ_ITEMS = [
@@ -224,6 +229,7 @@ function JsonLd({ value }: { value: Record<string, unknown> }) {
 }
 
 function HotelLobbyAiPage() {
+  const canonical = absoluteUrl('/hotel-lobby-ai');
   const rawExampleVideoUrl = envConfigs.hotel_lobby_example_video_url?.trim();
   const rawExampleThumbnailUrl =
     envConfigs.hotel_lobby_example_thumbnail_url?.trim();
@@ -239,6 +245,13 @@ function HotelLobbyAiPage() {
     <div className="min-h-screen bg-[hsl(28_25%_9%)] text-[rgb(237,234,222)]">
       <JsonLd value={faqJsonLd()} />
       <JsonLd value={howToJsonLd()} />
+      <JsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: absoluteUrl('/hotel-lobby-ai'),
+          pageName: 'Hotel Lobby AI',
+          variant: 'templates-child',
+        })}
+      />
       {videoSchema ? <JsonLd value={videoSchema} /> : null}
 
       <div className="relative overflow-hidden">
@@ -252,7 +265,13 @@ function HotelLobbyAiPage() {
         </div>
 
         <main className="relative z-10">
-          <section className="mx-auto max-w-7xl px-4 pt-14 pb-12 text-center sm:pt-20 md:px-5 md:pb-16">
+          <section className="mx-auto max-w-7xl px-4 pt-3 pb-12 text-center sm:pt-3 md:px-5 md:pb-16">
+            <LandingBreadcrumb
+              currentLabel="Hotel Lobby AI"
+              variant="templates-child"
+              tone="dark"
+              className="mb-5"
+            />
             <div className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border border-[rgba(204,144,92,0.2)] bg-[rgba(204,144,92,0.07)] px-3 py-1.5 text-xs font-medium text-[rgb(220,155,99)]">
               <WandSparkles className="size-3.5" />
               {m['site.hotel.hero_badge']()}
@@ -533,9 +552,9 @@ function HotelLobbyAiPage() {
               </h2>
               <div className="mt-5 flex flex-wrap gap-3">
                 {[
+                  ['All AI video templates', '/ai-video-templates'],
                   ['58th Floor AI video generator', '/58th-floor-ai-video'],
                   [m['site.hotel.more_a2o'](), '/a2o-lite-ai'],
-                  [m['site.hotel.more1'](), '/'],
                   [m['site.hotel.more2'](), '/genjutsu-prompts'],
                   [m['site.hotel.more3'](), '/creations'],
                   [m['site.hotel.more4'](), '/pricing'],
@@ -554,39 +573,7 @@ function HotelLobbyAiPage() {
         </main>
       </div>
 
-      <footer className="border-t border-white/7 py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center text-xs text-white/32 sm:flex-row sm:text-left md:px-5">
-          <p>
-            © 2026 {envConfigs.app_name}. {m['site.hotel.copyright']()}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/privacy-policy"
-              className="transition hover:text-white/65"
-            >
-              {m['site.hotel.footer_privacy']()}
-            </Link>
-            <Link
-              href="/terms-of-service"
-              className="transition hover:text-white/65"
-            >
-              {m['site.hotel.footer_terms']()}
-            </Link>
-            <Link
-              href="/refund-policy"
-              className="transition hover:text-white/65"
-            >
-              {m['site.hotel.footer_refunds']()}
-            </Link>
-            <a
-              href={`mailto:${envConfigs.app_support_email}`}
-              className="transition hover:text-white/65"
-            >
-              {m['site.hotel.footer_support']()}
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

@@ -147,6 +147,10 @@ const FAQ_KEYS = [
 /** Max 3 on-page internal links — tool CTA + two descriptive trend anchors. */
 const RELATED_LINKS = [
   {
+    label: () => 'All AI video templates',
+    href: '/ai-video-templates',
+  },
+  {
     label: () => m['site.burningbridges.seo.related_sayitright'](),
     href: '/say-it-right-ai',
   },

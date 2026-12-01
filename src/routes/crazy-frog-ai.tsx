@@ -6,6 +6,11 @@ import { absoluteUrl, localeLinks, socialMeta } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { CrazyFrogGeneratorPanel } from '@/components/landing/CrazyFrogGeneratorPanel';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
+import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { SeoJsonLd } from '@/components/seo-json-ld';
 
@@ -173,12 +178,20 @@ function videoJsonLd() {
 }
 
 function CrazyFrogAiPage() {
+  const canonical = absoluteUrl('/crazy-frog-ai');
   return (
     <div className="min-h-screen bg-[hsl(28_25%_9%)] text-[rgb(237,234,222)]">
       <SeoJsonLd value={faqJsonLd()} />
       <SeoJsonLd value={howToJsonLd()} />
       <SeoJsonLd value={softwareApplicationJsonLd()} />
       <SeoJsonLd value={videoJsonLd()} />
+      <SeoJsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: absoluteUrl('/crazy-frog-ai'),
+          pageName: 'Crazy Frog AI',
+          variant: 'templates-child',
+        })}
+      />
 
       <div className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -191,7 +204,13 @@ function CrazyFrogAiPage() {
         </div>
 
         <main className="relative z-10">
-          <section className="mx-auto max-w-7xl px-4 pt-14 pb-12 text-center sm:pt-20 md:px-5 md:pb-16">
+          <section className="mx-auto max-w-7xl px-4 pt-3 pb-12 text-center sm:pt-3 md:px-5 md:pb-16">
+            <LandingBreadcrumb
+              currentLabel="Crazy Frog AI"
+              variant="templates-child"
+              tone="dark"
+              className="mb-5"
+            />
             <div className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border border-[rgba(204,144,92,0.2)] bg-[rgba(204,144,92,0.07)] px-3 py-1.5 text-xs font-medium text-[rgb(220,155,99)]">
               <WandSparkles className="size-3.5" />
               {m['site.crazy.hero_badge']()}
@@ -401,6 +420,8 @@ function CrazyFrogAiPage() {
           </section>
         </main>
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

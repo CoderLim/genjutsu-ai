@@ -68,6 +68,10 @@ const FAQ_SCHEMA_KEYS = [
 
 const RELATED_TEMPLATES = [
   {
+    label: () => m['site.sayitright.seo.related_home'](),
+    href: '/ai-video-templates',
+  },
+  {
     label: () => m['site.sayitright.seo.related_gas'](),
     href: '/gas-station-dance-ai',
   },
@@ -82,10 +86,6 @@ const RELATED_TEMPLATES = [
   {
     label: () => m['site.sayitright.seo.related_smalltown'](),
     href: '/smalltown-boy-dance',
-  },
-  {
-    label: () => m['site.sayitright.seo.related_home'](),
-    href: '/',
   },
 ] as const;
 

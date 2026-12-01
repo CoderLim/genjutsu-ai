@@ -5,6 +5,10 @@ import { resolveShanShenBuProviderTarget } from '@/modules/shan-shen-bu/provider
 import { absoluteUrl, localeLinks, socialMeta } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { ShanShenBuGeneratorPanel } from '@/components/landing/ShanShenBuGeneratorPanel';
 import {
   getShanShenBuFaqItems,
@@ -68,12 +72,18 @@ function pageJsonLd(canonical: string) {
           {
             '@type': 'ListItem',
             position: 1,
-            name: m['site.shan_shen_bu.jsonld_crumb_home'](),
+            name: 'Home',
             item: absoluteUrl('/'),
           },
           {
             '@type': 'ListItem',
             position: 2,
+            name: 'Templates',
+            item: absoluteUrl('/ai-video-templates'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
             name: m['site.shan_shen_bu.jsonld_crumb_page'](),
             item: canonical,
           },
@@ -131,20 +141,13 @@ function ShanShenBuPage() {
         </div>
 
         <main className="relative z-10">
-          <section className="mx-auto max-w-7xl px-4 pt-14 pb-6 text-center sm:pt-20 md:px-5">
-            <nav
-              aria-label="Breadcrumb"
-              className="mx-auto mb-5 flex w-fit flex-wrap items-center justify-center gap-1.5 text-xs text-white/40"
-            >
-              <a href="/" className="hover:text-white/65">
-                {m['site.shan_shen_bu.jsonld_crumb_home']()}
-              </a>
-              <span aria-hidden>›</span>
-              <span className="text-white/55">
-                {m['site.shan_shen_bu.jsonld_crumb_page']()}
-              </span>
-            </nav>
-
+          <section className="mx-auto max-w-7xl px-4 pt-3 pb-6 text-center sm:pt-3 md:px-5">
+            <LandingBreadcrumb
+              currentLabel="Shan Shen Bu"
+              variant="templates-child"
+              tone="dark"
+              className="mb-5"
+            />
             <div className="mx-auto mb-4 flex w-fit flex-wrap items-center justify-center gap-2">
               <span className="rounded-full border border-[rgba(204,144,92,0.2)] bg-[rgba(204,144,92,0.07)] px-3 py-1.5 text-xs font-medium text-[rgb(220,155,99)]">
                 {m['site.shan_shen_bu.hero_badge']()}
@@ -178,9 +181,9 @@ function ShanShenBuPage() {
 
           <ShanShenBuSeoSections />
         </main>
-
-        <SiteFooter />
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

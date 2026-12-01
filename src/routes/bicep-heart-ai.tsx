@@ -10,6 +10,10 @@ import {
   BICEP_HEART_FAQ_ITEMS,
   BicepHeartSeoSections,
 } from '@/components/landing/BicepHeartSeoSections';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { SeoJsonLd } from '@/components/seo-json-ld';
@@ -34,27 +38,6 @@ function faqJsonLd() {
   };
 }
 
-function breadcrumbJsonLd(canonical: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: absoluteUrl('/'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Bicep Heart Trend',
-        item: canonical,
-      },
-    ],
-  };
-}
-
 function BicepHeartAiPage() {
   const { creditProvider, creditModel } = Route.useLoaderData();
   const canonical = absoluteUrl(PAGE_PATH);
@@ -62,12 +45,24 @@ function BicepHeartAiPage() {
   return (
     <div className="bg-background text-foreground flex min-h-screen flex-col">
       <SeoJsonLd value={faqJsonLd()} />
-      <SeoJsonLd value={breadcrumbJsonLd(canonical)} />
+      <SeoJsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: canonical,
+          pageName: 'Bicep Heart AI',
+          variant: 'templates-child',
+        })}
+      />
 
       <SiteHeader />
 
       <div className="relative">
-        <section className="mx-auto w-full max-w-7xl px-4 pt-8 pb-8 text-center md:px-5 md:pb-10">
+        <section className="mx-auto w-full max-w-7xl px-4 pt-3 pb-8 text-center md:px-5 md:pb-10">
+          <LandingBreadcrumb
+            currentLabel="Bicep Heart AI"
+            variant="templates-child"
+            tone="dark"
+            className="mb-5"
+          />
           <div className="border-primary/20 bg-primary/10 text-primary mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium">
             <WandSparkles className="size-3.5" />
             {m['site.bicep_heart.hero_badge']()}

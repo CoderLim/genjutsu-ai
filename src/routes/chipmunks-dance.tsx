@@ -10,6 +10,10 @@ import {
   CHIPMUNKS_HOWTO_STEPS,
   ChipmunksDanceSeoSections,
 } from '@/components/landing/ChipmunksDanceSeoSections';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { SeoJsonLd } from '@/components/seo-json-ld';
@@ -78,6 +82,13 @@ function ChipmunksDancePage() {
       <SeoJsonLd value={articleJsonLd(canonical)} />
       <SeoJsonLd value={faqJsonLd()} />
       <SeoJsonLd value={howToJsonLd()} />
+      <SeoJsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: canonical,
+          pageName: 'Chipmunks Dance',
+          variant: 'templates-child',
+        })}
+      />
 
       <div className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -90,7 +101,13 @@ function ChipmunksDancePage() {
         </div>
 
         <main className="relative z-10">
-          <section className="mx-auto max-w-7xl px-4 pt-14 pb-10 text-center sm:pt-20 md:px-5 md:pb-12">
+          <section className="mx-auto max-w-7xl px-4 pt-3 pb-10 text-center sm:pt-3 md:px-5 md:pb-12">
+            <LandingBreadcrumb
+              currentLabel="Chipmunks Dance"
+              variant="templates-child"
+              tone="dark"
+              className="mb-5"
+            />
             <div className="mx-auto mb-4 flex w-fit flex-wrap items-center justify-center gap-2">
               <span className="rounded-full border border-[rgba(204,144,92,0.2)] bg-[rgba(204,144,92,0.07)] px-3 py-1.5 text-xs font-medium text-[rgb(220,155,99)]">
                 {m['site.chipmunks.hero_badge']()}
@@ -111,7 +128,10 @@ function ChipmunksDancePage() {
               <p className="mb-3 text-center text-xs font-medium tracking-wide text-white/45 uppercase sm:text-left">
                 {m['site.chipmunks.generator_badge']()}
               </p>
-              <ChipmunksDanceGeneratorPanel creditProvider={creditProvider} creditModel={creditModel} />
+              <ChipmunksDanceGeneratorPanel
+                creditProvider={creditProvider}
+                creditModel={creditModel}
+              />
               <p className="mt-3 text-sm leading-6 text-white/42">
                 {m['site.chipmunks.generator_note']()}
               </p>
@@ -123,9 +143,9 @@ function ChipmunksDancePage() {
 
           <ChipmunksDanceSeoSections />
         </main>
-
-        <SiteFooter />
       </div>
+
+      <SiteFooter />
     </div>
   );
 }
@@ -143,7 +163,11 @@ export const Route = createFileRoute('/chipmunks-dance')({
   loader: () => {
     const locale = getLocale();
     const target = resolveChipmunksDanceProviderTarget();
-    return { locale, creditProvider: target.provider, creditModel: target.model };
+    return {
+      locale,
+      creditProvider: target.provider,
+      creditModel: target.model,
+    };
   },
   head: ({ loaderData }) => {
     const locale = loaderData?.locale ?? 'en';

@@ -86,7 +86,10 @@ const EXPLORE_LINKS = [
     href: '/ai-zombie-hug',
   },
   { label: () => m['site.smalltown.seo.more_bulin'](), href: '/bulin-47-ai' },
-  { label: () => m['site.smalltown.seo.more_home'](), href: '/' },
+  {
+    label: () => m['site.smalltown.seo.more_home'](),
+    href: '/ai-video-templates',
+  },
   { label: () => m['site.smalltown.seo.more_pricing'](), href: '/pricing' },
 ] as const;
 

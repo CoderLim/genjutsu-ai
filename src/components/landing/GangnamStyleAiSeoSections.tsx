@@ -62,6 +62,10 @@ const FAQ_KEYS = [
 
 const RELATED_TEMPLATES = [
   {
+    label: () => m['site.gangnam.seo.related_home'](),
+    href: '/ai-video-templates',
+  },
+  {
     label: () => m['site.gangnam.seo.related_caniride'](),
     href: '/can-i-ride-dance-ai',
   },
@@ -88,10 +92,6 @@ const RELATED_TEMPLATES = [
   {
     label: () => m['site.gangnam.seo.related_wassup'](),
     href: '/wassup-in-a-minute-ai',
-  },
-  {
-    label: () => m['site.gangnam.seo.related_home'](),
-    href: '/',
   },
 ] as const;
 

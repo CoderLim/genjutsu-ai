@@ -10,6 +10,10 @@ import {
   ColdplayKissCamSeoSections,
   getColdplayKissCamFaqItems,
 } from '@/components/landing/ColdplayKissCamSeoSections';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { SeoJsonLd } from '@/components/seo-json-ld';
@@ -51,27 +55,6 @@ function videoJsonLd() {
   };
 }
 
-function breadcrumbJsonLd(canonical: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: absoluteUrl('/'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Coldplay Kiss Cam',
-        item: canonical,
-      },
-    ],
-  };
-}
-
 function ColdplayKissCamPage() {
   const { creditProvider } = Route.useLoaderData();
   const canonical = absoluteUrl(PAGE_PATH);
@@ -80,7 +63,13 @@ function ColdplayKissCamPage() {
     <div className="min-h-screen bg-[hsl(28_25%_9%)] text-[rgb(237,234,222)]">
       <SeoJsonLd value={faqJsonLd()} />
       <SeoJsonLd value={videoJsonLd()} />
-      <SeoJsonLd value={breadcrumbJsonLd(canonical)} />
+      <SeoJsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: canonical,
+          pageName: 'Coldplay Kiss Cam',
+          variant: 'templates-child',
+        })}
+      />
 
       <div className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -93,7 +82,13 @@ function ColdplayKissCamPage() {
         </div>
 
         <main className="relative z-10">
-          <section className="mx-auto max-w-7xl px-4 pt-14 pb-10 text-center sm:pt-20 md:px-5 md:pb-12">
+          <section className="mx-auto max-w-7xl px-4 pt-3 pb-10 text-center sm:pt-3 md:px-5 md:pb-12">
+            <LandingBreadcrumb
+              currentLabel="Coldplay Kiss Cam"
+              variant="templates-child"
+              tone="dark"
+              className="mb-5"
+            />
             <h1 className="mx-auto max-w-4xl text-[34px] leading-[1.08] font-bold tracking-[-1.4px] sm:text-[44px] md:text-[56px]">
               {m['site.kisscam.hero_title']()}
             </h1>
@@ -110,9 +105,9 @@ function ColdplayKissCamPage() {
 
           <ColdplayKissCamSeoSections />
         </main>
-
-        <SiteFooter />
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

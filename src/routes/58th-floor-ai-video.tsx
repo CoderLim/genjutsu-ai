@@ -1,7 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { Link } from '@/core/i18n/navigation';
-import { envConfigs } from '@/config';
 import { FIFTY_EIGHTH_FLOOR_PRESET_ID } from '@/modules/hotel-lobby/presets';
 import { absoluteUrl, localeLinks, socialMeta } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
@@ -12,6 +10,11 @@ import {
   Floor58SeoSections,
 } from '@/components/landing/Floor58SeoSections';
 import { HotelLobbyGeneratorPanel } from '@/components/landing/HotelLobbyGeneratorPanel';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
+import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { SeoJsonLd } from '@/components/seo-json-ld';
 
@@ -50,33 +53,6 @@ function howToJsonLd() {
   };
 }
 
-function breadcrumbJsonLd(canonical: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: absoluteUrl('/'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Scenes',
-        item: absoluteUrl('/'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: '58th Floor AI Video',
-        item: canonical,
-      },
-    ],
-  };
-}
-
 function FiftyEighthFloorAiVideoPage() {
   const canonical = absoluteUrl(PAGE_PATH);
 
@@ -84,7 +60,13 @@ function FiftyEighthFloorAiVideoPage() {
     <div className="flex min-h-screen flex-col">
       <SeoJsonLd value={faqJsonLd()} />
       <SeoJsonLd value={howToJsonLd()} />
-      <SeoJsonLd value={breadcrumbJsonLd(canonical)} />
+      <SeoJsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: canonical,
+          pageName: '58th Floor AI Video',
+          variant: 'templates-child',
+        })}
+      />
 
       <div className="relative flex-1 overflow-hidden bg-[hsl(28_25%_9%)] text-[rgb(237,234,222)]">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -97,7 +79,13 @@ function FiftyEighthFloorAiVideoPage() {
         </div>
 
         <main className="relative z-10">
-          <section className="mx-auto max-w-7xl px-4 pt-14 pb-6 text-center sm:pt-20 md:px-5">
+          <section className="mx-auto max-w-7xl px-4 pt-3 pb-6 text-center sm:pt-3 md:px-5">
+            <LandingBreadcrumb
+              currentLabel="58th Floor AI Video"
+              variant="templates-child"
+              tone="dark"
+              className="mb-5"
+            />
             <div className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border border-[rgba(64,160,160,0.28)] bg-[rgba(64,160,160,0.08)] px-3 py-1.5 text-xs font-medium text-[rgb(120,200,190)]">
               {m['site.floor58.hero_badge']()}
             </div>
@@ -123,39 +111,7 @@ function FiftyEighthFloorAiVideoPage() {
         </main>
       </div>
 
-      <footer className="border-t border-white/7 bg-[hsl(28_25%_9%)] py-8 text-[rgb(237,234,222)]">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center text-xs text-white/32 sm:flex-row sm:text-left md:px-5">
-          <p>
-            © 2026 {envConfigs.app_name}. {m['site.floor58.copyright']()}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/privacy-policy"
-              className="transition hover:text-white/65"
-            >
-              {m['site.hotel.footer_privacy']()}
-            </Link>
-            <Link
-              href="/terms-of-service"
-              className="transition hover:text-white/65"
-            >
-              {m['site.hotel.footer_terms']()}
-            </Link>
-            <Link
-              href="/refund-policy"
-              className="transition hover:text-white/65"
-            >
-              {m['site.hotel.footer_refunds']()}
-            </Link>
-            <a
-              href={`mailto:${envConfigs.app_support_email}`}
-              className="transition hover:text-white/65"
-            >
-              {m['site.hotel.footer_support']()}
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

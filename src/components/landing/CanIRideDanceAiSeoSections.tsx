@@ -87,6 +87,10 @@ const FAQ_KEYS = [
 
 const RELATED_TEMPLATES = [
   {
+    label: () => m['site.caniride.seo.related_home'](),
+    href: '/ai-video-templates',
+  },
+  {
     label: () => m['site.caniride.seo.related_gas'](),
     href: '/gas-station-dance-ai',
   },
@@ -105,10 +109,6 @@ const RELATED_TEMPLATES = [
   {
     label: () => m['site.caniride.seo.related_gangnam'](),
     href: '/gangnam-style-ai',
-  },
-  {
-    label: () => m['site.caniride.seo.related_home'](),
-    href: '/',
   },
   {
     label: () => m['site.caniride.seo.related_pricing'](),

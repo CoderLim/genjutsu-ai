@@ -84,7 +84,7 @@ const EXPLORE_LINKS = [
     label: () => m['site.enzo.seo.more_hotel'](),
     href: '/hotel-lobby-ai',
   },
-  { label: () => m['site.enzo.seo.more_home'](), href: '/' },
+  { label: () => m['site.enzo.seo.more_home'](), href: '/ai-video-templates' },
   { label: () => m['site.enzo.seo.more_pricing'](), href: '/pricing' },
 ] as const;
 

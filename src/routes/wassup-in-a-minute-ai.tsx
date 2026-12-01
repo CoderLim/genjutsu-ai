@@ -14,6 +14,10 @@ import { getWassupInAMinuteAiSeoPriceAmounts } from '@/modules/wassup-in-a-minut
 import { absoluteUrl, localeLinks, socialMeta } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { WassupInAMinuteGeneratorPanel } from '@/components/landing/WassupInAMinuteGeneratorPanel';
@@ -163,33 +167,6 @@ function howToJsonLd() {
   };
 }
 
-function breadcrumbJsonLd(canonical: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: absoluteUrl('/'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Motion templates',
-        item: absoluteUrl('/#templates'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: 'Wassup in a Minute AI',
-        item: canonical,
-      },
-    ],
-  };
-}
-
 function softwareApplicationJsonLd(canonical: string) {
   return {
     '@context': 'https://schema.org',
@@ -219,13 +196,25 @@ function WassupInAMinuteAiPage() {
     <div className="bg-background text-foreground flex min-h-screen flex-col">
       <SeoJsonLd value={faqJsonLd()} />
       <SeoJsonLd value={howToJsonLd()} />
-      <SeoJsonLd value={breadcrumbJsonLd(canonical)} />
+      <SeoJsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: canonical,
+          pageName: 'Wassup in a Minute AI',
+          variant: 'templates-child',
+        })}
+      />
       <SeoJsonLd value={softwareApplicationJsonLd(canonical)} />
 
       <SiteHeader />
 
       <div className="relative">
-        <section className="mx-auto w-full max-w-7xl px-4 pt-8 pb-8 text-center md:px-5 md:pb-10">
+        <section className="mx-auto w-full max-w-7xl px-4 pt-3 pb-8 text-center md:px-5 md:pb-10">
+          <LandingBreadcrumb
+            currentLabel="Wassup in a Minute AI"
+            variant="templates-child"
+            tone="dark"
+            className="mb-5"
+          />
           <div className="border-primary/20 bg-primary/10 text-primary mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium">
             <WandSparkles className="size-3.5" />
             {m['site.wassup.hero_badge']()}

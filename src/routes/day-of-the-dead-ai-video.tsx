@@ -11,6 +11,10 @@ import {
   DOTD_HOWTO_STEPS,
 } from '@/components/landing/DayOfTheDeadSeoSections';
 import { ImageToVideoGeneratorPanel } from '@/components/landing/ImageToVideoGeneratorPanel';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { SeoJsonLd } from '@/components/seo-json-ld';
@@ -79,27 +83,6 @@ function videoJsonLd() {
   };
 }
 
-function breadcrumbJsonLd(canonical: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Genjutsu AI',
-        item: absoluteUrl('/'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Day of the Dead AI Video',
-        item: canonical,
-      },
-    ],
-  };
-}
-
 function DayOfTheDeadAiVideoPage() {
   const canonical = absoluteUrl(PAGE_PATH);
 
@@ -109,7 +92,13 @@ function DayOfTheDeadAiVideoPage() {
       <SeoJsonLd value={howToJsonLd()} />
       <SeoJsonLd value={softwareApplicationJsonLd()} />
       <SeoJsonLd value={videoJsonLd()} />
-      <SeoJsonLd value={breadcrumbJsonLd(canonical)} />
+      <SeoJsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: canonical,
+          pageName: 'Day of the Dead AI',
+          variant: 'templates-child',
+        })}
+      />
 
       <div className="relative flex-1 overflow-hidden bg-[hsl(28_25%_9%)] text-[rgb(237,234,222)]">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -122,7 +111,13 @@ function DayOfTheDeadAiVideoPage() {
         </div>
 
         <main className="relative z-10">
-          <section className="mx-auto max-w-7xl px-4 pt-14 pb-6 text-center sm:pt-20 md:px-5">
+          <section className="mx-auto max-w-7xl px-4 pt-3 pb-6 text-center sm:pt-3 md:px-5">
+            <LandingBreadcrumb
+              currentLabel="Day of the Dead AI"
+              variant="templates-child"
+              tone="dark"
+              className="mb-5"
+            />
             <div className="mx-auto mb-4 flex w-fit flex-wrap items-center justify-center gap-2">
               <span className="rounded-full border border-[rgba(204,144,92,0.2)] bg-[rgba(204,144,92,0.07)] px-3 py-1.5 text-xs font-medium text-[rgb(220,155,99)]">
                 {m['site.dotd.hero_badge']()}
@@ -157,9 +152,7 @@ function DayOfTheDeadAiVideoPage() {
         </main>
       </div>
 
-      <div className="bg-background text-foreground">
-        <SiteFooter />
-      </div>
+      <SiteFooter />
     </div>
   );
 }

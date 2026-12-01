@@ -77,6 +77,10 @@ const FAQ_SCHEMA_KEYS = FAQ_KEYS;
 
 const RELATED_LINKS = [
   {
+    label: () => 'All AI video templates',
+    href: '/ai-video-templates',
+  },
+  {
     label: () => m['site.tinydesk.seo.related_vfs'](),
     href: '/video-face-swap',
   },

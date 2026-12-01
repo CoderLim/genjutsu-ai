@@ -134,7 +134,7 @@ const EXPLORE_LINKS = [
   { label: '58th Floor AI video generator', href: '/58th-floor-ai-video' },
   { label: 'Hotel Lobby AI video generator', href: '/hotel-lobby-ai' },
   { label: 'A2O LITE AI video generator', href: '/a2o-lite-ai' },
-  { label: 'Genjutsu motion transfer', href: '/' },
+  { label: 'All AI video templates', href: '/ai-video-templates' },
   { label: 'Genjutsu prompt guide', href: '/genjutsu-prompts' },
   { label: 'Credit pricing', href: '/pricing' },
 ] as const;

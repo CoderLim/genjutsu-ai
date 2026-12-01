@@ -13,6 +13,10 @@ import {
   JATAYU_PAGE_TITLE,
 } from '@/components/landing/jatayu-video-prompt-content';
 import { JatayuVideoPromptSeoSections } from '@/components/landing/JatayuVideoPromptSeoSections';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { SeoJsonLd } from '@/components/seo-json-ld';
@@ -49,34 +53,19 @@ function videoJsonLd() {
   };
 }
 
-function breadcrumbJsonLd() {
-  // Two-level until /ai-video-trends hub exists — do not invent a fake middle crumb.
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: absoluteUrl('/'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Jatayu Video Prompt',
-        item: absoluteUrl(JATAYU_PAGE_PATH),
-      },
-    ],
-  };
-}
-
 function JatayuVideoPromptPage() {
+  const canonical = absoluteUrl(JATAYU_PAGE_PATH);
   return (
     <div className="flex min-h-screen flex-col bg-[hsl(28_25%_9%)] text-[rgb(237,234,222)]">
       <SeoJsonLd value={faqJsonLd()} />
       <SeoJsonLd value={videoJsonLd()} />
-      <SeoJsonLd value={breadcrumbJsonLd()} />
+      <SeoJsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical,
+          pageName: 'Jatayu Video Prompt',
+          variant: 'templates-child',
+        })}
+      />
 
       <div className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0" aria-hidden>

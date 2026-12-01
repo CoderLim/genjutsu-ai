@@ -4,6 +4,10 @@ import { resolveTinyDeskAiProviderTarget } from '@/modules/tiny-desk-ai/provider
 import { absoluteUrl, socialMeta } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { TinyDeskAiGeneratorPanel } from '@/components/landing/TinyDeskAiGeneratorPanel';
@@ -110,27 +114,6 @@ function softwareApplicationJsonLd(canonical: string) {
   };
 }
 
-function breadcrumbJsonLd(canonical: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: absoluteUrl('/'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Tiny Desk AI',
-        item: canonical,
-      },
-    ],
-  };
-}
-
 function TinyDeskAiPage() {
   const { creditProvider, creditModel } = Route.useLoaderData();
   const canonical = absoluteUrl(PAGE_PATH);
@@ -143,7 +126,13 @@ function TinyDeskAiPage() {
         <SeoJsonLd key={item.contentUrl} value={item} />
       ))}
       <SeoJsonLd value={softwareApplicationJsonLd(canonical)} />
-      <SeoJsonLd value={breadcrumbJsonLd(canonical)} />
+      <SeoJsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: canonical,
+          pageName: 'Tiny Desk AI',
+          variant: 'templates-child',
+        })}
+      />
 
       <div className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -156,7 +145,13 @@ function TinyDeskAiPage() {
         </div>
 
         <main className="relative z-10">
-          <section className="mx-auto max-w-7xl px-4 pt-14 pb-6 text-center sm:pt-20 md:px-5">
+          <section className="mx-auto max-w-7xl px-4 pt-3 pb-6 text-center sm:pt-3 md:px-5">
+            <LandingBreadcrumb
+              currentLabel="Tiny Desk AI"
+              variant="templates-child"
+              tone="dark"
+              className="mb-5"
+            />
             <div className="mx-auto mb-4 flex w-fit flex-wrap items-center justify-center gap-2">
               <span className="rounded-full border border-[rgba(204,144,92,0.2)] bg-[rgba(204,144,92,0.07)] px-3 py-1.5 text-xs font-medium text-[rgb(220,155,99)]">
                 {m['site.tinydesk.hero_badge']()}
@@ -180,7 +175,10 @@ function TinyDeskAiPage() {
               id="generator"
               className="mt-8 scroll-mt-24 text-left sm:mt-10"
             >
-              <TinyDeskAiGeneratorPanel creditProvider={creditProvider} creditModel={creditModel} />
+              <TinyDeskAiGeneratorPanel
+                creditProvider={creditProvider}
+                creditModel={creditModel}
+              />
             </div>
 
             <p className="mx-auto mt-5 max-w-2xl text-sm leading-6 text-white/42">
@@ -275,9 +273,9 @@ function TinyDeskAiPage() {
 
           <TinyDeskAiSeoSections />
         </main>
-
-        <SiteFooter />
       </div>
+
+      <SiteFooter />
     </div>
   );
 }
@@ -286,7 +284,11 @@ export const Route = createFileRoute('/tiny-desk-ai')({
   loader: () => {
     const locale = getLocale();
     const target = resolveTinyDeskAiProviderTarget();
-    return { locale, creditProvider: target.provider, creditModel: target.model };
+    return {
+      locale,
+      creditProvider: target.provider,
+      creditModel: target.model,
+    };
   },
   head: ({ loaderData }) => {
     const locale = loaderData?.locale ?? 'en';

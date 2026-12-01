@@ -359,7 +359,12 @@ export function MotionTemplateGallery({
           id="motion-templates-heading"
           className="text-[18px] font-semibold tracking-tight text-[rgb(237,234,222)] sm:text-[20px]"
         >
-          {m['site.templates.title']()}
+          <Link
+            href="/ai-video-templates"
+            className="underline-offset-4 hover:text-[rgb(220,155,99)] hover:underline"
+          >
+            {m['site.templates.title']()}
+          </Link>
         </h2>
         <p className="mt-1 text-[13px] text-white/60">
           {m['site.templates.description']()}

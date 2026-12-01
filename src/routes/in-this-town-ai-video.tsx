@@ -16,6 +16,10 @@ import { resolveInThisTownAiVideoProviderTarget } from '@/modules/in-this-town-a
 import { absoluteUrl, localeLinks, socialMeta } from '@/lib/seo';
 import { getLocale } from '@/paraglide/runtime.js';
 import { InThisTownAiVideoGeneratorPanel } from '@/components/landing/InThisTownAiVideoGeneratorPanel';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { SeoJsonLd } from '@/components/seo-json-ld';
@@ -175,28 +179,21 @@ function Page() {
         }}
       />
       <SeoJsonLd
-        value={{
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: absoluteUrl('/'),
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'In This Town AI Video',
-              item: canonical,
-            },
-          ],
-        }}
+        value={landingBreadcrumbJsonLd({
+          canonical,
+          pageName: 'In This Town AI Video',
+          variant: 'templates-child',
+        })}
       />
       <SiteHeader />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 md:px-5">
-        <section className="pt-8 pb-10 text-center">
+        <section className="pt-3 pb-10 text-center">
+          <LandingBreadcrumb
+            currentLabel="In This Town AI Video"
+            variant="templates-child"
+            tone="light"
+            className="mb-5"
+          />
           <div className="border-primary/20 bg-primary/10 text-primary mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium">
             <WandSparkles className="size-3.5" /> In This Town · Huss Huss Huss
             trend
