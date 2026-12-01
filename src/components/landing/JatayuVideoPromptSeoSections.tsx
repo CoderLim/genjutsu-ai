@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { Link } from '@/core/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { JatayuGeneratorPanel } from '@/components/landing/JatayuGeneratorPanel';
+import { LandingBreadcrumb } from '@/components/landing/LandingBreadcrumb';
 
 import {
   buildJatayuGeneratorPrompt,
@@ -253,32 +254,42 @@ export function JatayuVideoPromptSeoSections() {
 
   return (
     <>
-      <section className="mx-auto max-w-3xl px-4 pt-20 pb-10 text-center sm:pt-24 md:px-5">
-        <h1 className="text-[34px] leading-[1.08] font-bold tracking-[-1.4px] text-white sm:text-[44px] md:text-[52px]">
-          Jatayu Video Prompt (Free, Copy &amp; Paste)
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-left text-[15px] leading-7 text-white/62 sm:text-base">
-          Turn a short rooftop clip into the Ramayana eagle scene. This Jatayu
-          video prompt is the setup spreading on Instagram right now: you stand
-          in frame, and a giant golden-brown eagle rises behind you and spreads
-          its wings. Below are two prompts — the original public version,
-          reproduced word for word with its source, and our longer expanded
-          version with camera and negative-prompt detail. Both are free to copy;
-          no follow, no comment, no DM.
-        </p>
-
-        <div className="mt-7 flex flex-col items-center gap-2">
-          <CopyButton
-            text={JATAYU_EXPANDED_PROMPT}
-            label="Copy Master Prompt"
-            onCopied={onHeroCopy}
-            className="h-11 px-6"
+      <section className="pt-3 pb-10">
+        <div className="mx-auto max-w-7xl px-4 md:px-5">
+          <LandingBreadcrumb
+            currentLabel="Jatayu Video Prompt"
+            variant="templates-child"
+            tone="dark"
+            className="mb-5"
           />
         </div>
-        <p className="mt-4 text-xs text-white/35">
-          Updated 17 Nov 2026 · Original public prompt + our expanded version ·
-          Nothing stored, no login
-        </p>
+        <div className="mx-auto max-w-3xl px-4 text-center md:px-5">
+          <h1 className="text-[34px] leading-[1.08] font-bold tracking-[-1.4px] text-white sm:text-[44px] md:text-[52px]">
+            Jatayu Video Prompt (Free, Copy &amp; Paste)
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-7 text-white/62 sm:text-base">
+            Turn a short rooftop clip into the Ramayana eagle scene. This Jatayu
+            video prompt is the setup spreading on Instagram right now: you
+            stand in frame, and a giant golden-brown eagle rises behind you and
+            spreads its wings. Below are two prompts — the original public
+            version, reproduced word for word with its source, and our longer
+            expanded version with camera and negative-prompt detail. Both are
+            free to copy; no follow, no comment, no DM.
+          </p>
+
+          <div className="mt-7 flex flex-col items-center gap-2">
+            <CopyButton
+              text={JATAYU_EXPANDED_PROMPT}
+              label="Copy Master Prompt"
+              onCopied={onHeroCopy}
+              className="h-11 px-6"
+            />
+          </div>
+          <p className="mt-4 text-xs text-white/35">
+            Updated 17 Nov 2026 · Original public prompt + our expanded version
+            · Nothing stored, no login
+          </p>
+        </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-12 md:px-5">

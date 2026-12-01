@@ -72,6 +72,10 @@ const FAQ_KEYS = [
 
 const RELATED_TEMPLATES = [
   {
+    label: () => m['site.gasstation.seo.related_home'](),
+    href: '/ai-video-templates',
+  },
+  {
     label: () => m['site.gasstation.seo.related_gta5goodbye'](),
     href: '/gta-5-goodbye-ai-video',
   },
@@ -102,10 +106,6 @@ const RELATED_TEMPLATES = [
   {
     label: () => m['site.gasstation.seo.related_wassup'](),
     href: '/wassup-in-a-minute-ai',
-  },
-  {
-    label: () => m['site.gasstation.seo.related_home'](),
-    href: '/',
   },
 ] as const;
 

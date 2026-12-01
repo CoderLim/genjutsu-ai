@@ -98,7 +98,10 @@ function FooterLink({
 
 export function SiteFooter() {
   return (
-    <section id="footer" className="py-16">
+    <section
+      id="footer"
+      className="bg-background text-foreground border-border border-t py-16"
+    >
       <div className="mx-auto max-w-7xl px-8">
         <footer>
           <div className="flex flex-col items-center justify-between gap-10 text-center lg:flex-row lg:items-start lg:text-left">

@@ -248,6 +248,11 @@ export function ImageToVideoSeoSections() {
             </Link>
           </li>
           <li>
+            <Link href="/ai-video-templates" className={articleLinkClass}>
+              All AI video templates
+            </Link>
+          </li>
+          <li>
             <Link href="/jatayu-video-prompt" className={articleLinkClass}>
               Jatayu video prompt
             </Link>

@@ -70,7 +70,7 @@ const EXPLORE_LINKS = [
     label: () => 'Day of the Dead AI Video',
     href: '/day-of-the-dead-ai-video',
   },
-  { label: () => m['site.a2o.seo.more_home'](), href: '/' },
+  { label: () => m['site.a2o.seo.more_home'](), href: '/ai-video-templates' },
   { label: () => m['site.a2o.seo.more_pricing'](), href: '/pricing' },
 ] as const;
 

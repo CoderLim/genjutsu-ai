@@ -9,10 +9,14 @@ import {
 } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
-import { localeLinks, socialMeta } from '@/lib/seo';
+import { absoluteUrl, localeLinks, socialMeta } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { HotelLobbyGeneratorPanel } from '@/components/landing/HotelLobbyGeneratorPanel';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 
@@ -145,11 +149,24 @@ function Bulin47AiPage() {
   return (
     <div className="bg-background text-foreground flex min-h-screen flex-col">
       <JsonLd value={graphJsonLd()} />
+      <JsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: absoluteUrl('/bulin-47-ai'),
+          pageName: 'Bulin 47 AI',
+          variant: 'templates-child',
+        })}
+      />
 
       <SiteHeader />
 
       <div className="relative">
-        <section className="mx-auto w-full max-w-7xl px-4 pt-8 pb-8 text-center md:px-5 md:pb-10">
+        <section className="mx-auto w-full max-w-7xl px-4 pt-3 pb-8 text-center md:px-5 md:pb-10">
+          <LandingBreadcrumb
+            currentLabel="Bulin 47 AI"
+            variant="templates-child"
+            tone="light"
+            className="mb-5"
+          />
           <div className="border-primary/20 bg-primary/10 text-primary mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium">
             <WandSparkles className="size-3.5" />
             {m['site.bulin.hero_badge']()}

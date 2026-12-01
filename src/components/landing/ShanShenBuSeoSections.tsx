@@ -127,7 +127,10 @@ const EXPLORE_LINKS = [
     label: () => m['site.shan_shen_bu.seo.more_zombie'](),
     href: '/ai-zombie-hug',
   },
-  { label: () => m['site.shan_shen_bu.seo.more_home'](), href: '/' },
+  {
+    label: () => m['site.shan_shen_bu.seo.more_home'](),
+    href: '/ai-video-templates',
+  },
   { label: () => m['site.shan_shen_bu.seo.more_pricing'](), href: '/pricing' },
 ] as const;
 

@@ -9,9 +9,13 @@ import {
 
 import { Link } from '@/core/i18n/navigation';
 import { resolveZombieHugProviderTarget } from '@/modules/zombie-hug/provider';
-import { localeLinks, socialMeta } from '@/lib/seo';
+import { absoluteUrl, localeLinks, socialMeta } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { ZombieHugGeneratorPanel } from '@/components/landing/ZombieHugGeneratorPanel';
@@ -163,11 +167,24 @@ function AiZombieHugPage() {
   return (
     <div className="bg-background text-foreground flex min-h-screen flex-col">
       <JsonLd value={graphJsonLd()} />
+      <JsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: absoluteUrl('/ai-zombie-hug'),
+          pageName: 'AI Zombie Hug',
+          variant: 'templates-child',
+        })}
+      />
 
       <SiteHeader />
 
       <div className="relative">
-        <section className="mx-auto w-full max-w-7xl px-4 pt-8 pb-12 text-center md:px-5 md:pb-16">
+        <section className="mx-auto w-full max-w-7xl px-4 pt-3 pb-12 text-center md:px-5 md:pb-16">
+          <LandingBreadcrumb
+            currentLabel="AI Zombie Hug"
+            variant="templates-child"
+            tone="light"
+            className="mb-5"
+          />
           <div className="border-primary/20 bg-primary/10 text-primary mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium">
             <WandSparkles className="size-3.5" />
             {m['site.zombie.hero_badge']()}

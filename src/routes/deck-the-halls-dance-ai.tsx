@@ -11,6 +11,10 @@ import {
   getDeckTheHallsDanceAiFaqSchemaItems,
   getDeckTheHallsDanceAiHowToSteps,
 } from '@/components/landing/DeckTheHallsDanceAiSeoSections';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { SeoJsonLd } from '@/components/seo-json-ld';
@@ -84,27 +88,6 @@ function videoJsonLd() {
   };
 }
 
-function breadcrumbJsonLd(canonical: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: absoluteUrl('/'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Deck the Halls Dance AI',
-        item: canonical,
-      },
-    ],
-  };
-}
-
 function DeckTheHallsDanceAiPage() {
   const { creditProvider } = Route.useLoaderData();
   const canonical = absoluteUrl(PAGE_PATH);
@@ -115,7 +98,13 @@ function DeckTheHallsDanceAiPage() {
       <SeoJsonLd value={howToJsonLd()} />
       <SeoJsonLd value={webApplicationJsonLd(canonical)} />
       <SeoJsonLd value={videoJsonLd()} />
-      <SeoJsonLd value={breadcrumbJsonLd(canonical)} />
+      <SeoJsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: canonical,
+          pageName: 'Deck the Halls Dance AI',
+          variant: 'templates-child',
+        })}
+      />
 
       <div className="relative isolate overflow-hidden">
         <div
@@ -125,14 +114,20 @@ function DeckTheHallsDanceAiPage() {
         <SiteHeader />
 
         <main className="relative z-10">
-          <section className="mx-auto max-w-6xl px-4 pt-10 pb-10 text-center sm:px-6 sm:text-left md:pb-12">
-            <p className="text-sm tracking-wide text-white/55 uppercase">
+          <section className="mx-auto max-w-6xl px-4 pt-3 pb-10 text-center sm:px-6 md:pb-12">
+            <LandingBreadcrumb
+              currentLabel="Deck the Halls Dance AI"
+              variant="templates-child"
+              tone="dark"
+              className="mb-5"
+            />
+            <p className="mx-auto w-fit text-sm tracking-wide text-white/55 uppercase">
               {m['site.deckhalls.hero_badge']()}
             </p>
-            <h1 className="mt-3 font-serif text-4xl tracking-tight text-white md:text-5xl">
+            <h1 className="mx-auto mt-3 max-w-4xl font-serif text-4xl tracking-tight text-white md:text-5xl">
               {m['site.deckhalls.hero_title']()}
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/60 sm:mx-0 sm:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/60 sm:text-lg">
               {m['site.deckhalls.hero_description']()}
             </p>
 
@@ -153,9 +148,9 @@ function DeckTheHallsDanceAiPage() {
 
           <DeckTheHallsDanceAiSeoSections />
         </main>
-
-        <SiteFooter />
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

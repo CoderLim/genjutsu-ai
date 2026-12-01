@@ -10,6 +10,10 @@ import {
   getEnzoFernandezAiFaqItems,
   getEnzoFernandezAiHowToSteps,
 } from '@/components/landing/EnzoFernandezAiSeoSections';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { SeoJsonLd } from '@/components/seo-json-ld';
@@ -92,6 +96,13 @@ function EnzoFernandezAiPage() {
       <SeoJsonLd value={faqJsonLd()} />
       <SeoJsonLd value={howToJsonLd()} />
       <SeoJsonLd value={softwareApplicationJsonLd(canonical)} />
+      <SeoJsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: canonical,
+          pageName: 'Enzo Fernandez AI',
+          variant: 'templates-child',
+        })}
+      />
 
       <div className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -104,7 +115,13 @@ function EnzoFernandezAiPage() {
         </div>
 
         <main className="relative z-10">
-          <section className="mx-auto max-w-7xl px-4 pt-14 pb-6 text-center sm:pt-20 md:px-5">
+          <section className="mx-auto max-w-7xl px-4 pt-3 pb-6 text-center sm:pt-3 md:px-5">
+            <LandingBreadcrumb
+              currentLabel="Enzo Fernandez AI"
+              variant="templates-child"
+              tone="dark"
+              className="mb-5"
+            />
             <div className="mx-auto mb-4 flex w-fit flex-wrap items-center justify-center gap-2">
               <span className="rounded-full border border-[rgba(204,144,92,0.2)] bg-[rgba(204,144,92,0.07)] px-3 py-1.5 text-xs font-medium text-[rgb(220,155,99)]">
                 {m['site.enzo.hero_badge']()}
@@ -168,9 +185,9 @@ function EnzoFernandezAiPage() {
 
           <EnzoFernandezAiSeoSections />
         </main>
-
-        <SiteFooter />
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

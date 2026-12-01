@@ -5,6 +5,7 @@ import { localeLinks, socialMeta } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
 import { getLocalizedGenjutsuPromptIdeas } from '@/components/landing/genjutsu-prompts-i18n';
+import { LandingBreadcrumb } from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 
@@ -14,17 +15,13 @@ function GenjutsuPromptsPage() {
       <SiteHeader />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-12 md:px-5">
         <div className="container mx-auto px-4">
-          <p className="text-foreground/60 text-center text-sm">
-            <Link
-              href="/"
-              className="hover:text-foreground underline-offset-4 hover:underline"
-            >
-              Genjutsu AI
-            </Link>
-            <span className="mx-2">/</span>
-            <span>{m['site.prompts.breadcrumb']()}</span>
-          </p>
-          <h1 className="text-foreground mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-4xl">
+          <LandingBreadcrumb
+            currentLabel={m['site.prompts.breadcrumb']()}
+            variant="tool"
+            tone="light"
+            className="mb-5"
+          />
+          <h1 className="text-foreground mx-auto max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-4xl">
             {m['site.seo.ideas_title']()}
           </h1>
           <p className="text-foreground/70 mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed sm:text-lg">
@@ -55,7 +52,14 @@ function GenjutsuPromptsPage() {
           </div>
 
           <p className="text-foreground/60 mx-auto mt-10 max-w-2xl text-center text-sm">
-            {m['site.prompts.related_before']()}{' '}
+            Browse{' '}
+            <Link
+              href="/ai-video-templates"
+              className="text-primary underline-offset-4 hover:underline"
+            >
+              All AI video templates
+            </Link>
+            . {m['site.prompts.related_before']()}{' '}
             <Link
               href="/tiny-desk-ai"
               className="text-primary underline-offset-4 hover:underline"

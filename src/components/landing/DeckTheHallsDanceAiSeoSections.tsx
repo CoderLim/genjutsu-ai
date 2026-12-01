@@ -66,6 +66,10 @@ const FAQ_SCHEMA_KEYS = [
 
 const RELATED_TEMPLATES = [
   {
+    label: () => m['site.deckhalls.seo.related_home'](),
+    href: '/ai-video-templates',
+  },
+  {
     label: () => m['site.deckhalls.seo.related_caniride'](),
     href: '/can-i-ride-dance-ai',
   },
@@ -84,10 +88,6 @@ const RELATED_TEMPLATES = [
   {
     label: () => m['site.deckhalls.seo.related_smalltown'](),
     href: '/smalltown-boy-dance',
-  },
-  {
-    label: () => m['site.deckhalls.seo.related_home'](),
-    href: '/',
   },
 ] as const;
 

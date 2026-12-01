@@ -369,6 +369,14 @@ export function VideoFaceSwapSeoSections() {
         </p>
         <ul className="list-disc space-y-1 pl-5">
           <li>
+            <Link
+              href="/ai-video-templates"
+              className="underline underline-offset-2"
+            >
+              All AI video templates
+            </Link>
+          </li>
+          <li>
             <Link href="/" className="underline underline-offset-2">
               {m['site.vfs.related_home']()}
             </Link>

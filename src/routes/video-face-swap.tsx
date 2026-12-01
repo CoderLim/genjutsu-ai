@@ -5,6 +5,10 @@ import { getVideoFaceSwapSeoPriceAmounts } from '@/modules/video-face-swap/seo-p
 import { absoluteUrl, localeLinks, socialMeta } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { VideoFaceSwapGeneratorPanel } from '@/components/landing/VideoFaceSwapGeneratorPanel';
@@ -52,27 +56,6 @@ function softwareApplicationJsonLd(locale: string) {
         { locale }
       ),
     },
-  };
-}
-
-function breadcrumbJsonLd(canonical: string, locale: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Genjutsu AI',
-        item: absoluteUrl('/'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: m['site.vfs.breadcrumb_name']({}, { locale }),
-        item: canonical,
-      },
-    ],
   };
 }
 
@@ -126,7 +109,13 @@ function VideoFaceSwapPage() {
     <div className="min-h-screen bg-[hsl(28_25%_9%)] text-[rgb(237,234,222)]">
       <SeoJsonLd value={faqJsonLd()} />
       <SeoJsonLd value={softwareApplicationJsonLd(locale)} />
-      <SeoJsonLd value={breadcrumbJsonLd(canonical, locale)} />
+      <SeoJsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical,
+          pageName: m['site.vfs.breadcrumb_name']({}, { locale }),
+          variant: 'tool',
+        })}
+      />
 
       <div className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -139,7 +128,13 @@ function VideoFaceSwapPage() {
         </div>
 
         <main className="relative z-10">
-          <section className="mx-auto max-w-7xl px-4 pt-10 pb-8 text-center sm:pt-14 md:px-5 md:pb-10">
+          <section className="mx-auto max-w-7xl px-4 pt-3 pb-8 text-center sm:pt-3 md:px-5 md:pb-10">
+            <LandingBreadcrumb
+              currentLabel={m['site.vfs.breadcrumb_name']({}, { locale })}
+              variant="tool"
+              tone="dark"
+              className="mb-5"
+            />
             <div className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border border-[rgba(204,144,92,0.2)] bg-[rgba(204,144,92,0.07)] px-3 py-1.5 text-xs font-medium text-[rgb(220,155,99)]">
               <WandSparkles className="size-3.5" />
               {m['site.vfs.hero_badge']()}

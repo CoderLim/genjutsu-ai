@@ -78,7 +78,10 @@ const EXPLORE_LINKS = [
     label: () => m['site.flying_car.seo.more_a2o'](),
     href: '/a2o-lite-ai',
   },
-  { label: () => m['site.flying_car.seo.more_home'](), href: '/' },
+  {
+    label: () => m['site.flying_car.seo.more_home'](),
+    href: '/ai-video-templates',
+  },
   { label: () => m['site.flying_car.seo.more_pricing'](), href: '/pricing' },
 ] as const;
 

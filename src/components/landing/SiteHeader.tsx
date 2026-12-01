@@ -60,6 +60,11 @@ const TOOLS_LINKS = [
 
 const TRENDING_LINKS = [
   {
+    label: 'All templates',
+    href: '/ai-video-templates',
+    poster: '/videos/hero-bg-poster.jpg',
+  },
+  {
     label: 'Video Face Swap',
     href: '/video-face-swap',
     poster: '/og/video-face-swap.jpg',

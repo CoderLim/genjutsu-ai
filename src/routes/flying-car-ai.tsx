@@ -10,6 +10,10 @@ import {
   getFlyingCarAiFaqItems,
   getFlyingCarAiHowToSteps,
 } from '@/components/landing/FlyingCarAiSeoSections';
+import {
+  LandingBreadcrumb,
+  landingBreadcrumbJsonLd,
+} from '@/components/landing/LandingBreadcrumb';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteHeader } from '@/components/landing/SiteHeader';
 import { SeoJsonLd } from '@/components/seo-json-ld';
@@ -68,27 +72,6 @@ function softwareApplicationJsonLd(canonical: string) {
   };
 }
 
-function breadcrumbJsonLd(canonical: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: m['site.flying_car.jsonld_crumb_home'](),
-        item: absoluteUrl('/'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: m['site.flying_car.jsonld_crumb_page'](),
-        item: canonical,
-      },
-    ],
-  };
-}
-
 function FlyingCarAiPage() {
   const { creditProvider } = Route.useLoaderData();
   const canonical = absoluteUrl(PAGE_PATH);
@@ -98,7 +81,13 @@ function FlyingCarAiPage() {
       <SeoJsonLd value={softwareApplicationJsonLd(canonical)} />
       <SeoJsonLd value={faqJsonLd()} />
       <SeoJsonLd value={howToJsonLd()} />
-      <SeoJsonLd value={breadcrumbJsonLd(canonical)} />
+      <SeoJsonLd
+        value={landingBreadcrumbJsonLd({
+          canonical: canonical,
+          pageName: 'Flying Car AI',
+          variant: 'templates-child',
+        })}
+      />
 
       <div className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -111,7 +100,13 @@ function FlyingCarAiPage() {
         </div>
 
         <main className="relative z-10">
-          <section className="mx-auto max-w-7xl px-4 pt-14 pb-6 text-center sm:pt-20 md:px-5">
+          <section className="mx-auto max-w-7xl px-4 pt-3 pb-6 text-center sm:pt-3 md:px-5">
+            <LandingBreadcrumb
+              currentLabel="Flying Car AI"
+              variant="templates-child"
+              tone="dark"
+              className="mb-5"
+            />
             <div className="mx-auto mb-4 flex w-fit flex-wrap items-center justify-center gap-2">
               <span className="rounded-full border border-[rgba(204,144,92,0.2)] bg-[rgba(204,144,92,0.07)] px-3 py-1.5 text-xs font-medium text-[rgb(220,155,99)]">
                 {m['site.flying_car.hero_badge']()}
@@ -145,9 +140,9 @@ function FlyingCarAiPage() {
 
           <FlyingCarAiSeoSections />
         </main>
-
-        <SiteFooter />
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

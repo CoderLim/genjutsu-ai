@@ -13,6 +13,12 @@ const STATIC_PAGES: { path: string; title: string; description: string }[] = [
       'One-time Genjutsu credit packs. Credit costs vary by AI video tool, duration, resolution, and settings; see required credits before you generate.',
   },
   {
+    path: '/ai-video-templates',
+    title: 'AI Video Templates',
+    description:
+      'Directory of Genjutsu AI video templates: fixed trend scenes, photo swap, credits-based generation',
+  },
+  {
     path: '/hotel-lobby-ai',
     title: 'Hotel Lobby AI Video Generator',
     description: 'Preset two-photo Hotel Lobby AI video generator',
