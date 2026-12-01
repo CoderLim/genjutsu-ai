@@ -13,6 +13,7 @@ import {
   AI_VIDEO_TEMPLATES_META_LINE,
   AI_VIDEO_TEMPLATES_PATH,
   AI_VIDEO_TEMPLATES_TITLE,
+  type AiVideoTemplateCard,
 } from '@/components/landing/ai-video-templates-content';
 import {
   LandingBreadcrumb,
@@ -60,6 +61,24 @@ function itemListJsonLd(canonical: string) {
 
 function sectionClassName() {
   return 'scroll-mt-24 border-t border-white/8 py-12 md:py-16';
+}
+
+const BY_TYPE_GROUPS: {
+  label: string;
+  categories: AiVideoTemplateCard['category'][];
+}[] = [
+  { label: 'Dance & music', categories: ['dance', 'trending'] },
+  { label: 'Memes & reactions', categories: ['memes'] },
+  { label: 'Scenes & film', categories: ['scenes'] },
+];
+
+const linkClassName =
+  'text-[rgb(220,155,99)] underline-offset-2 hover:underline';
+
+function cardsForCategories(categories: AiVideoTemplateCard['category'][]) {
+  return AI_VIDEO_TEMPLATE_CARDS.filter((card) =>
+    categories.includes(card.category)
+  );
 }
 
 function AiVideoTemplatesPage() {
@@ -270,112 +289,28 @@ function AiVideoTemplatesPage() {
                 Browse Templates by Trend Type
               </h2>
               <ul className="mt-4 space-y-3 text-base leading-7 text-white/62">
-                <li>
-                  <strong className="font-semibold text-white/80">
-                    Dance &amp; music
-                  </strong>{' '}
-                  —{' '}
-                  <LocaleLink
-                    href="/gangnam-style-ai"
-                    className="text-[rgb(220,155,99)] underline-offset-2 hover:underline"
-                  >
-                    Gangnam Style
-                  </LocaleLink>{' '}
-                  ·{' '}
-                  <LocaleLink
-                    href="/gas-station-dance-ai"
-                    className="text-[rgb(220,155,99)] underline-offset-2 hover:underline"
-                  >
-                    Gas Station Dance
-                  </LocaleLink>{' '}
-                  ·{' '}
-                  <LocaleLink
-                    href="/smalltown-boy-dance"
-                    className="text-[rgb(220,155,99)] underline-offset-2 hover:underline"
-                  >
-                    Smalltown Boy Dance
-                  </LocaleLink>{' '}
-                  ·{' '}
-                  <LocaleLink
-                    href="/a2o-lite-ai"
-                    className="text-[rgb(220,155,99)] underline-offset-2 hover:underline"
-                  >
-                    A2O Lite
-                  </LocaleLink>
-                </li>
-                <li>
-                  <strong className="font-semibold text-white/80">
-                    Memes &amp; reactions
-                  </strong>{' '}
-                  —{' '}
-                  <LocaleLink
-                    href="/crazy-frog-ai"
-                    className="text-[rgb(220,155,99)] underline-offset-2 hover:underline"
-                  >
-                    Crazy Frog
-                  </LocaleLink>{' '}
-                  ·{' '}
-                  <LocaleLink
-                    href="/shan-shen-bu"
-                    className="text-[rgb(220,155,99)] underline-offset-2 hover:underline"
-                  >
-                    Shan Shen Bu
-                  </LocaleLink>{' '}
-                  ·{' '}
-                  <LocaleLink
-                    href="/ai-zombie-hug"
-                    className="text-[rgb(220,155,99)] underline-offset-2 hover:underline"
-                  >
-                    AI Zombie Hug
-                  </LocaleLink>{' '}
-                  ·{' '}
-                  <LocaleLink
-                    href="/enzo-fernandez-ai"
-                    className="text-[rgb(220,155,99)] underline-offset-2 hover:underline"
-                  >
-                    Enzo Fernandez
-                  </LocaleLink>
-                </li>
-                <li>
-                  <strong className="font-semibold text-white/80">
-                    Scenes &amp; film
-                  </strong>{' '}
-                  —{' '}
-                  <LocaleLink
-                    href="/58th-floor-ai-video"
-                    className="text-[rgb(220,155,99)] underline-offset-2 hover:underline"
-                  >
-                    58th Floor
-                  </LocaleLink>{' '}
-                  ·{' '}
-                  <LocaleLink
-                    href="/tiny-desk-ai"
-                    className="text-[rgb(220,155,99)] underline-offset-2 hover:underline"
-                  >
-                    Tiny Desk
-                  </LocaleLink>{' '}
-                  ·{' '}
-                  <LocaleLink
-                    href="/kairo-bad-times"
-                    className="text-[rgb(220,155,99)] underline-offset-2 hover:underline"
-                  >
-                    Kairo Bad Times
-                  </LocaleLink>{' '}
-                  ·{' '}
-                  <LocaleLink
-                    href="/flying-car-ai"
-                    className="text-[rgb(220,155,99)] underline-offset-2 hover:underline"
-                  >
-                    Flying Car
-                  </LocaleLink>{' '}
-                  ·{' '}
-                  <LocaleLink
-                    href="/gta-5-goodbye-ai-video"
-                    className="text-[rgb(220,155,99)] underline-offset-2 hover:underline"
-                  >
-                    GTA 5 Goodbye
-                  </LocaleLink>
-                </li>
+                {BY_TYPE_GROUPS.map((group) => {
+                  const cards = cardsForCategories(group.categories);
+                  return (
+                    <li key={group.label}>
+                      <strong className="font-semibold text-white/80">
+                        {group.label}
+                      </strong>{' '}
+                      —{' '}
+                      {cards.map((card, index) => (
+                        <span key={card.id}>
+                          {index > 0 ? ' · ' : null}
+                          <LocaleLink
+                            href={card.href}
+                            className={linkClassName}
+                          >
+                            {card.title}
+                          </LocaleLink>
+                        </span>
+                      ))}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
 

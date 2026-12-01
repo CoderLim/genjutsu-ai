@@ -19,7 +19,7 @@ export const AI_VIDEO_TEMPLATES_LEAD =
   'Every template on this page is a ready-made scene you can put yourself into. Pick a trend, upload one photo — a few presets take two — and Genjutsu AI renders a short clip with your face and body inside the original camera move. Most outputs are 9:16 for Shorts and Reels; a few stay landscape. No timeline, no keyframes. You pay in credits, and the composer shows the estimate before you generate.';
 
 export const AI_VIDEO_TEMPLATES_META_LINE =
-  'Updated December 2026 · 19 templates · 480p or 720p';
+  'Updated December 2026 · 32 templates · 480p or 720p';
 
 export type AiVideoTemplateCard = {
   id: string;
@@ -61,6 +61,26 @@ export const AI_VIDEO_TEMPLATE_CARDS: readonly AiVideoTemplateCard[] = [
       'Sixteen working prompt examples for restyling a clip with Genjutsu motion transfer or object swap — copy a prompt, swap the references, generate.',
     facts: '16 prompt examples · restyle any authorized clip',
     poster: '/readme/motion-transfer.jpg',
+    category: 'core',
+  },
+  {
+    id: 'live-face-swap',
+    title: 'Live Face Swap',
+    href: '/live-face-swap',
+    description:
+      'Swap faces in a live camera session or a short clip — keep the original motion while the likeness updates in real time.',
+    facts: 'Camera or clip · live / near-real-time · credits shown before run',
+    poster: '/og/live-face-swap.jpg',
+    category: 'core',
+  },
+  {
+    id: 'jatayu-video-prompt',
+    title: 'Jatayu Video Prompt',
+    href: '/jatayu-video-prompt',
+    description:
+      'A ready prompt pack for the Jatayu-style mythic bird scene — copy the prompt, drop your references, and generate the shot.',
+    facts: 'Prompt pack · reference-driven · landscape demos',
+    poster: '/videos/demos/jatayu-case-01-poster.jpg',
     category: 'core',
   },
   {
@@ -134,6 +154,66 @@ export const AI_VIDEO_TEMPLATE_CARDS: readonly AiVideoTemplateCard[] = [
     category: 'dance',
   },
   {
+    id: 'can-i-ride-dance',
+    title: 'Can I Ride Dance AI',
+    href: '/can-i-ride-dance-ai',
+    description:
+      'Drop one or two photos into the Can I Ride dance preset — Solo or Duo choreography locked, social-ready vertical clip.',
+    facts: '1–2 photos · Solo/Duo dance · 9:16',
+    poster: '/videos/can-i-ride-dance-duo-tpl-poster.jpg',
+    category: 'dance',
+  },
+  {
+    id: 'deck-the-halls-dance',
+    title: 'Deck the Halls Dance AI',
+    href: '/deck-the-halls-dance-ai',
+    description:
+      'The holiday Deck the Halls dance template — upload photos for the Solo or Duo preset and keep the festive choreography.',
+    facts: '1–2 photos · holiday dance · 9:16',
+    poster: '/videos/deck-the-halls-dance-duo-tpl-poster.jpg',
+    category: 'dance',
+  },
+  {
+    id: 'say-it-right',
+    title: 'Say It Right AI',
+    href: '/say-it-right-ai',
+    description:
+      'Put yourself into the Say It Right dance cut: one photo, fixed foreground dancer replacement, beat and camera move preserved.',
+    facts: '1 photo · dance swap · 9:16',
+    poster: '/videos/say-it-right-dance-tpl-poster.jpg',
+    category: 'dance',
+  },
+  {
+    id: 'chipmunks-dance',
+    title: 'Chipmunks Dance',
+    href: '/chipmunks-dance',
+    description:
+      'The three-person TikTok routine on the chipmunk “You Spin Me Round” — four handoffs, one line, song timing locked in.',
+    facts: '3 photos · handoff dance · 9:16',
+    poster: '/videos/chipmunks-dance-tpl-poster.jpg',
+    category: 'dance',
+  },
+  {
+    id: 'glow-stick',
+    title: 'Glow Stick AI',
+    href: '/glow-stick-ai',
+    description:
+      'Put three people into the viral glow-stick sync dance. Upload three photos; keep the sticks, lights, and timing.',
+    facts: '3 photos · sync dance · 9:16',
+    poster: '/videos/glow-stick-tpl-poster.jpg',
+    category: 'dance',
+  },
+  {
+    id: 'wassup-in-a-minute',
+    title: 'Wassup in a Minute AI',
+    href: '/wassup-in-a-minute-ai',
+    description:
+      'Swap your character into the wassup-in-a-minute hillside sway — upload 1–3 photos and keep the bounce.',
+    facts: '1–3 photos · sway template · landscape',
+    poster: '/videos/wassup-in-a-minute-ai-tpl-poster.jpg',
+    category: 'dance',
+  },
+  {
     id: 'crazy-frog',
     title: 'Crazy Frog AI',
     href: '/crazy-frog-ai',
@@ -171,6 +251,56 @@ export const AI_VIDEO_TEMPLATE_CARDS: readonly AiVideoTemplateCard[] = [
       "It's a one-photo tool that turns you into a short clip doing Enzo Fernández's famous hands-behind-the-ears celebration — stadium atmosphere included.",
     facts: '1 photo · celebration meme · social-ready',
     poster: '/videos/enzo-fernandez-ai-tpl-poster.jpg',
+    category: 'memes',
+  },
+  {
+    id: 'day-of-the-dead',
+    title: 'Day of the Dead AI Video',
+    href: '/day-of-the-dead-ai-video',
+    description:
+      'Turn one photo of yourself or your pet into a sugar-skull Día de los Muertos AI video — festive makeup and atmosphere without a photoshoot.',
+    facts: '1 photo · sugar-skull look · social-ready',
+    poster: '/videos/day-of-the-dead-ai-video-demo-poster.jpg',
+    category: 'memes',
+  },
+  {
+    id: 'burning-bridges',
+    title: 'Burning Bridges AI',
+    href: '/burning-bridges-ai',
+    description:
+      'Upload one photo and drop into the chandelier-lit party scene — the “Where she at?” hand-over-eye beat from the viral clip.',
+    facts: '1 photo · party scene · landscape',
+    poster: '/videos/burning-bridges-tpl-poster.jpg',
+    category: 'memes',
+  },
+  {
+    id: 'bicep-heart',
+    title: 'Bicep Heart Trend',
+    href: '/bicep-heart-ai',
+    description:
+      'Make the two-arm bicep-heart pose video from one photo — the TikTok / Instagram trend pose, locked camera move included.',
+    facts: '1 photo · pose meme · 9:16',
+    poster: '/videos/bicep-heart-tpl-poster.jpg',
+    category: 'memes',
+  },
+  {
+    id: 'bulin-47',
+    title: 'Bulin 47 AI',
+    href: '/bulin-47-ai',
+    description:
+      'The Bulin 47 freestyle AI video trend — one photo into the signature bounce and camera energy without filming the routine yourself.',
+    facts: '1 photo · freestyle trend · 9:16',
+    poster: '/videos/bulin47-tpl-poster.jpg',
+    category: 'memes',
+  },
+  {
+    id: 'rumpelstiltskin',
+    title: 'Rumpelstiltskin AI',
+    href: '/ai-rumpelstiltskin',
+    description:
+      'Turn one photo into the Tiptoeing in My Jordans / Rumpelstiltskin AI clip — the viral tiptoe walk, not a 1987 film still.',
+    facts: '1 photo · tiptoe meme · landscape',
+    poster: '/videos/rumpelstiltskin-tpl-poster.jpg',
     category: 'memes',
   },
   {
