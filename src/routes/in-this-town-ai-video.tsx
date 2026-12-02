@@ -8,9 +8,12 @@ import {
 } from '@/modules/genjutsu/pricing';
 import {
   IN_THIS_TOWN_AI_VIDEO_ASPECT_RATIO,
+  IN_THIS_TOWN_AI_VIDEO_DUO_TEMPLATE_DISPLAY_PATH,
   IN_THIS_TOWN_AI_VIDEO_DUO_TEMPLATE_DURATION_SECONDS,
   IN_THIS_TOWN_AI_VIDEO_DUO_TEMPLATE_POSTER_PATH,
+  IN_THIS_TOWN_AI_VIDEO_SOLO_TEMPLATE_DISPLAY_PATH,
   IN_THIS_TOWN_AI_VIDEO_SOLO_TEMPLATE_DURATION_SECONDS,
+  IN_THIS_TOWN_AI_VIDEO_SOLO_TEMPLATE_POSTER_PATH,
 } from '@/modules/in-this-town-ai-video/constants';
 import { resolveInThisTownAiVideoProviderTarget } from '@/modules/in-this-town-ai-video/provider';
 import { absoluteUrl, localeLinks, socialMeta } from '@/lib/seo';
@@ -232,6 +235,73 @@ function Page() {
               . Neither path guarantees frame-accurate lip sync.
             </p>
           </aside>
+        </section>
+        <section id="template-preview" className={section}>
+          <h2 className="text-muted-foreground text-xs font-semibold tracking-[0.18em] uppercase">
+            Template preview
+          </h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="border-border bg-muted/30 overflow-hidden rounded-[20px] border p-2.5">
+              <p className="text-foreground mb-2 px-1 text-sm font-medium">
+                Duo — studio dance
+              </p>
+              <video
+                src={IN_THIS_TOWN_AI_VIDEO_DUO_TEMPLATE_DISPLAY_PATH}
+                poster={IN_THIS_TOWN_AI_VIDEO_DUO_TEMPLATE_POSTER_PATH}
+                title="In This Town Duo fixed template"
+                controls
+                playsInline
+                preload="metadata"
+                className="bg-background aspect-[9/16] max-h-[420px] w-full rounded-xl object-contain"
+              />
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <img
+                  src="/videos/demos/in-this-town-duo-preview-01.jpg"
+                  alt="In This Town Duo template still: two studio dancers facing camera"
+                  loading="lazy"
+                  className="bg-background aspect-[9/16] w-full rounded-lg object-contain"
+                />
+                <img
+                  src="/videos/demos/in-this-town-duo-preview-02.jpg"
+                  alt="In This Town Duo template still: mid-choreography studio two-shot"
+                  loading="lazy"
+                  className="bg-background aspect-[9/16] w-full rounded-lg object-contain"
+                />
+              </div>
+            </div>
+            <div className="border-border bg-muted/30 overflow-hidden rounded-[20px] border p-2.5">
+              <p className="text-foreground mb-2 px-1 text-sm font-medium">
+                Solo — station platform
+              </p>
+              <video
+                src={IN_THIS_TOWN_AI_VIDEO_SOLO_TEMPLATE_DISPLAY_PATH}
+                poster={IN_THIS_TOWN_AI_VIDEO_SOLO_TEMPLATE_POSTER_PATH}
+                title="In This Town Solo fixed template"
+                controls
+                playsInline
+                preload="metadata"
+                className="bg-background aspect-[9/16] max-h-[420px] w-full rounded-xl object-contain"
+              />
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <img
+                  src="/videos/demos/in-this-town-solo-preview-01.jpg"
+                  alt="In This Town Solo template still: dancer on the station platform"
+                  loading="lazy"
+                  className="bg-background aspect-[9/16] w-full rounded-lg object-contain"
+                />
+                <img
+                  src="/videos/demos/in-this-town-solo-preview-02.jpg"
+                  alt="In This Town Solo template still: mid-dance on the wooden platform"
+                  loading="lazy"
+                  className="bg-background aspect-[9/16] w-full rounded-lg object-contain"
+                />
+              </div>
+            </div>
+          </div>
+          <p className="text-muted-foreground mt-3 text-center text-xs">
+            Fixed Duo and Solo templates — motion reference only, not generated
+            face-swap results from your photos.
+          </p>
         </section>
         <section className={section}>
           <h2 className={heading}>What Is the In This Town Video?</h2>

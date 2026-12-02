@@ -152,9 +152,82 @@ const RELATED = [
   { label: 'Rumpelstiltskin AI', href: '/ai-rumpelstiltskin' },
 ] as const;
 
+const BICEP_PREVIEW_VIDEOS = [
+  {
+    id: 'tpl',
+    src: '/videos/bicep-heart-tpl.mp4',
+    poster: '/videos/bicep-heart-tpl-poster.jpg',
+    title: 'Bicep heart fixed template clip',
+  },
+  {
+    id: 'preview-4s',
+    src: '/videos/bicep-heart-ai-preview-4s.mp4',
+    poster: '/videos/demos/bicep-heart-preview-03.jpg',
+    title: 'Bicep heart short template preview',
+  },
+] as const;
+
+const BICEP_PREVIEW_STILLS = [
+  {
+    src: '/videos/demos/bicep-heart-preview-01.jpg',
+    alt: 'Bicep heart template still: solo flex with the near-side arm raised',
+  },
+  {
+    src: '/videos/demos/bicep-heart-preview-02.jpg',
+    alt: 'Bicep heart template still: sleeve pulled back to show the flexed bicep',
+  },
+  {
+    src: '/videos/demos/bicep-heart-preview-03.jpg',
+    alt: 'Bicep heart short preview still: vertical solo pose reference',
+  },
+] as const;
+
 export function BicepHeartSeoSections() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 md:px-5">
+      <section id="template-preview" className="scroll-mt-24 py-10 md:py-14">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-muted-foreground text-xs font-semibold tracking-[0.18em] uppercase">
+            Template preview
+          </h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {BICEP_PREVIEW_VIDEOS.map((clip) => (
+              <div
+                key={clip.id}
+                className="border-border bg-muted/30 overflow-hidden rounded-[20px] border p-2.5"
+              >
+                <video
+                  src={clip.src}
+                  poster={clip.poster}
+                  title={clip.title}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="bg-background aspect-[9/16] max-h-[420px] w-full rounded-xl object-contain"
+                />
+              </div>
+            ))}
+            {BICEP_PREVIEW_STILLS.map((still) => (
+              <div
+                key={still.src}
+                className="border-border bg-muted/30 overflow-hidden rounded-[20px] border p-2.5"
+              >
+                <img
+                  src={still.src}
+                  alt={still.alt}
+                  loading="lazy"
+                  className="bg-background aspect-[9/16] max-h-[420px] w-full rounded-xl object-contain"
+                />
+              </div>
+            ))}
+          </div>
+          <p className="text-muted-foreground mt-3 text-center text-xs">
+            Fixed template and short preview clips — motion reference for the
+            pose, not a finished face-swap output from your photos.
+          </p>
+        </div>
+      </section>
+
       <section id="what-is-bicep-heart" className="scroll-mt-24 py-14 md:py-20">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-foreground text-3xl font-semibold tracking-tight sm:text-4xl">

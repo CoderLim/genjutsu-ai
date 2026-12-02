@@ -142,6 +142,23 @@ const EXPLORE_LINKS = [
 const CROP_ALT =
   'Wide 16:9 studio framing next to a 9:16 crop that keeps both performers';
 
+const FLOOR58_TPL_VIDEO = '/videos/58th-floor-tpl.mp4';
+const FLOOR58_TPL_POSTER = '/videos/58th-floor-tpl-poster.jpg';
+const FLOOR58_PREVIEW_STILLS = [
+  {
+    src: '/videos/demos/58th-floor-preview-01.jpg',
+    alt: '58th Floor template still: teal studio two-shot with shared mic at the start of the bar',
+  },
+  {
+    src: '/videos/demos/58th-floor-preview-02.jpg',
+    alt: '58th Floor template still: mid-performance framing with both performers mid-verse',
+  },
+  {
+    src: '/videos/demos/58th-floor-preview-03.jpg',
+    alt: '58th Floor template still: late-bar shared-mic two-shot before the hook',
+  },
+] as const;
+
 function Section({
   id,
   title,
@@ -185,7 +202,43 @@ function Section({
 export function Floor58SeoSections() {
   return (
     <>
-      <Section title="What the 58th Floor AI video gives you">
+      <section className="mx-auto max-w-5xl px-4 pb-14 md:px-5 md:pb-16">
+        <h2 className="text-xs font-semibold tracking-[0.18em] text-[rgb(204,144,92)] uppercase">
+          Template preview
+        </h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="overflow-hidden rounded-[20px] border border-white/10 bg-black/25 p-2.5 sm:col-span-2">
+            <video
+              src={FLOOR58_TPL_VIDEO}
+              poster={FLOOR58_TPL_POSTER}
+              title="58th Floor fixed template clip"
+              controls
+              playsInline
+              preload="metadata"
+              className="aspect-video w-full rounded-xl bg-black object-contain"
+            />
+          </div>
+          {FLOOR58_PREVIEW_STILLS.map((still) => (
+            <div
+              key={still.src}
+              className="overflow-hidden rounded-[20px] border border-white/10 bg-black/25 p-2.5"
+            >
+              <img
+                src={still.src}
+                alt={still.alt}
+                loading="lazy"
+                className="aspect-square w-full rounded-xl bg-black object-contain"
+              />
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-center text-xs text-white/34">
+          Fixed template motion and framing — not a generated face-swap result.
+          Your photos replace the performers on this reference.
+        </p>
+      </section>
+
+      <Section title="Teal studio duet: what stays, what your photos change">
         <p>
           The preset keeps the staging everyone recognises: a teal-lit studio,
           one microphone hanging between two performers, a wide two-shot with no
@@ -205,7 +258,10 @@ export function Floor58SeoSections() {
         </p>
       </Section>
 
-      <Section tone="band" title="What is the 58th Floor AI trend?">
+      <Section
+        tone="band"
+        title="Where the COLORS 58th Floor staging came from"
+      >
         <p>
           &quot;58th Floor&quot; is the Anderson .Paak and Cordae track,
           performed as a duet on COLORS: a small teal-green room, one hanging
@@ -259,7 +315,7 @@ export function Floor58SeoSections() {
 
       <section className="mx-auto max-w-6xl px-4 pb-14 md:px-5 md:pb-20">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Who people cast in the 58th Floor video
+          Casting ideas that fit a shared-mic two-shot
         </h2>
         <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {CAST_IDEAS.map(([title, text]) => (
@@ -311,37 +367,16 @@ export function Floor58SeoSections() {
           performers&apos; heads — the one area a tall crop can safely cover.
         </p>
         <figure className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-black/30 p-4 sm:p-6">
-          <div
-            className="flex flex-wrap items-end justify-center gap-6"
-            role="img"
-            aria-label={CROP_ALT}
-          >
-            <div className="w-full max-w-[280px]">
-              <div className="relative aspect-video overflow-hidden rounded-lg border border-teal-400/30 bg-gradient-to-br from-teal-900/80 via-teal-800/60 to-slate-900">
-                <div className="absolute inset-x-[12%] top-[28%] bottom-[18%] flex justify-between">
-                  <span className="w-[28%] rounded-md bg-white/25" />
-                  <span className="w-[8%] rounded-full bg-white/40" />
-                  <span className="w-[28%] rounded-md bg-white/25" />
-                </div>
-              </div>
-              <figcaption className="mt-2 text-center text-xs text-white/40">
-                16:9 wide two-shot
-              </figcaption>
-            </div>
-            <div className="w-[112px]">
-              <div className="relative aspect-[9/16] overflow-hidden rounded-lg border border-teal-400/30 bg-gradient-to-br from-teal-900/80 via-teal-800/60 to-slate-900">
-                <div className="absolute inset-x-[8%] top-[22%] bottom-[28%] flex justify-between gap-1">
-                  <span className="w-[42%] rounded-md bg-white/25" />
-                  <span className="w-[10%] rounded-full bg-white/40" />
-                  <span className="w-[42%] rounded-md bg-white/25" />
-                </div>
-              </div>
-              <figcaption className="mt-2 text-center text-xs text-white/40">
-                9:16 both in frame
-              </figcaption>
-            </div>
-          </div>
-          <p className="sr-only">{CROP_ALT}</p>
+          <img
+            src="/videos/demos/58th-floor-preview-02.jpg"
+            alt={CROP_ALT}
+            loading="lazy"
+            className="mx-auto aspect-square w-full max-w-md rounded-xl bg-black object-contain"
+          />
+          <figcaption className="mt-3 text-center text-xs text-white/40">
+            Template wide two-shot — crop with both performers and the mic in
+            mind before posting vertical.
+          </figcaption>
         </figure>
       </Section>
 
