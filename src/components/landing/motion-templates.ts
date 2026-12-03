@@ -103,6 +103,34 @@ const DEFAULT_OBJECTS_RESOLUTION = '480p' as const;
  */
 export const MOTION_TEMPLATES: MotionTemplate[] = [
   {
+    id: 'elevator-trend-ai',
+    titleKey: 'site.templates.elevator_trend_ai',
+    poster: '/videos/elevator-trend-ai-tpl-poster.jpg',
+    sourceVideo: '/videos/elevator-trend-ai-tpl.mp4',
+    prompt: [
+      // Generic COMPLETE / IDENTITY PRIORITY / hard-visibility rules live in
+      // buildSeedanceWorkflowPrompt (REFERENCE IDENTITY). Keep this task
+      // scene-specific: who to find across elevator solo → duo beats.
+      'ORIGINAL SUBJECT CUES (identify who to replace; do NOT copy these looks onto the replacements):',
+      '- Person A: adult man in the elevator — dark styled hair, black rectangular sunglasses, black long-sleeve henley (top buttons open), thick silver chain, tattoos on forearms, black belt / light jeans; opens alone facing camera, then stays on the right in duo shots while gesturing / vibing.',
+      '- Person B: adult woman — long wavy brown hair, white baseball cap over large over-ear headphones, white corset/tank top with white arm warmers, layered silver necklaces (star pendant), leopard-print tie detail; enters from the left (often back-to-camera at first), then stands on the left checking a phone and vibing beside Person A.',
+      '',
+      'ROLE MAPPING (same two identities for the whole clip):',
+      '- Person A → @Image 1 (elevator performer / right side).',
+      '- Person B → @Image 2 (headphones companion / left side).',
+      '',
+      'SHOT BEAT (same two people throughout):',
+      '1) Person A alone in the brushed-steel elevator, waist-up, facing camera, gesturing to the beat under the twin overhead light bars.',
+      '2) Person B enters from the left (over-the-shoulder / back view OK); both share the elevator.',
+      '3) Side-by-side medium shot: Person B left (phone / headphones vibe), Person A right (sunglassed performer); keep cool streetwear elevator energy.',
+      '',
+      'Preserve camera path, elevator steel panels, twin ceiling light bars, reflections, framing, and timing. Use only these authorized likenesses.',
+    ].join('\n'),
+    mode: 'objects-swap',
+    resolution: DEFAULT_OBJECTS_RESOLUTION,
+    aspect: 'portrait',
+  },
+  {
     id: '58th-floor',
     titleKey: 'site.templates.58th_floor',
     poster: '/videos/58th-floor-tpl-poster.jpg',

@@ -9,6 +9,7 @@ import {
 } from '@/components/landing/GeneratorPanel';
 import {
   isMotionTemplateApply,
+  MOTION_TEMPLATES,
   type MotionTemplate,
 } from '@/components/landing/motion-templates';
 import { MotionTemplateGallery } from '@/components/landing/MotionTemplateGallery';
@@ -23,6 +24,15 @@ const BADGES = [
 const HERO_VIDEO_SRC = '/videos/hero-bg.mp4';
 const HERO_POSTER_SRC = '/videos/hero-bg-poster.jpg';
 
+function clearTemplateQuery() {
+  if (typeof window === 'undefined') return;
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has('template')) return;
+  url.searchParams.delete('template');
+  const next = `${url.pathname}${url.search}${url.hash}`;
+  window.history.replaceState({}, '', next);
+}
+
 export function Hero({ className }: { className?: string }) {
   const [templateRequest, setTemplateRequest] =
     useState<GeneratorTemplateRequest | null>(null);
@@ -30,7 +40,7 @@ export function Hero({ className }: { className?: string }) {
     null
   );
   const requestIdRef = useRef(0);
-  const adminRecreateConsumedRef = useRef(false);
+  const bootstrapConsumedRef = useRef(false);
 
   const handleSelectTemplate = useCallback((template: MotionTemplate) => {
     if (!isMotionTemplateApply(template)) return;
@@ -60,28 +70,43 @@ export function Hero({ className }: { className?: string }) {
     []
   );
 
+  // Admin recreate wins over ?template= deep links from /ai-video-templates.
   useEffect(() => {
-    if (adminRecreateConsumedRef.current) return;
-    adminRecreateConsumedRef.current = true;
-    const payload = consumeAdminRecreate();
-    if (!payload) return;
+    if (bootstrapConsumedRef.current) return;
+    bootstrapConsumedRef.current = true;
 
-    const requestId = ++requestIdRef.current;
-    setTemplateRequest({
-      requestId,
-      template: {
-        mode: payload.mode,
-        prompt: payload.prompt,
-        resolution: payload.resolution,
-        sourceVideo: payload.videoUrl ?? undefined,
-        imageUrls: payload.imageUrls,
-        replaceImages: true,
-      },
-    });
-    document
-      .getElementById('hero-generator')
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, []);
+    const payload = consumeAdminRecreate();
+    if (payload) {
+      const requestId = ++requestIdRef.current;
+      setTemplateRequest({
+        requestId,
+        template: {
+          mode: payload.mode,
+          prompt: payload.prompt,
+          resolution: payload.resolution,
+          sourceVideo: payload.videoUrl ?? undefined,
+          imageUrls: payload.imageUrls,
+          replaceImages: true,
+        },
+      });
+      document
+        .getElementById('hero-generator')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    if (typeof window === 'undefined') return;
+    const templateId = new URLSearchParams(window.location.search).get(
+      'template'
+    );
+    if (!templateId) return;
+
+    const template = MOTION_TEMPLATES.find((item) => item.id === templateId);
+    if (!template || !isMotionTemplateApply(template)) return;
+
+    clearTemplateQuery();
+    handleSelectTemplate(template);
+  }, [handleSelectTemplate]);
 
   return (
     <section

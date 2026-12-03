@@ -19,7 +19,7 @@ export const AI_VIDEO_TEMPLATES_LEAD =
   'Every template on this page is a ready-made scene you can put yourself into. Pick a trend, upload one photo — a few presets take two — and Genjutsu AI renders a short clip with your face and body inside the original camera move. Most outputs are 9:16 for Shorts and Reels; a few stay landscape. No timeline, no keyframes. You pay in credits, and the composer shows the estimate before you generate.';
 
 export const AI_VIDEO_TEMPLATES_META_LINE =
-  'Updated December 2026 · 32 templates · 480p or 720p';
+  'Updated December 2026 · 33 templates · 480p or 720p';
 
 export type AiVideoTemplateCard = {
   id: string;
@@ -111,6 +111,17 @@ export const AI_VIDEO_TEMPLATE_CARDS: readonly AiVideoTemplateCard[] = [
       'Two-photo studio Duo dance, or a one-photo Solo station-platform version — both presets on one page.',
     facts: '1 or 2 photos · Solo/Duo · 9:16 · 480p or 720p',
     poster: '/videos/huss-huss-huss-ai-tpl-poster.jpg',
+    category: 'trending',
+  },
+  {
+    id: 'elevator-trend-ai',
+    title: 'Elevator Trend AI',
+    // Homepage Apply deep link — no dedicated product page.
+    href: '/?template=elevator-trend-ai#hero-generator',
+    description:
+      'Two-photo elevator vibe: put yourselves into the brushed-steel car, headphones and cool performer energy, original camera move locked.',
+    facts: '2 photos · elevator duo · 9:16 · 480p',
+    poster: '/videos/elevator-trend-ai-tpl-poster.jpg',
     category: 'trending',
   },
   {
