@@ -684,6 +684,7 @@
   "genjutsu.credits.view_packs": "Credit-Pakete ansehen",
   "genjutsu.error.photo_quality": "Diese Fotos eignen sich nicht zur Generierung. Versuche schärfere, höher aufgelöste Frontalaufnahmen mit gut sichtbarem Gesicht.",
   "genjutsu.error.provider_failed": "Generierung fehlgeschlagen. Bitte versuche es später erneut.",
+  "genjutsu.error.refund_pending_review": "{message} Die Rückerstattung deiner Credits wird noch geprüft.",
   "genjutsu.estimate.credits": "~{count} Cr.",
   "genjutsu.estimate.help_aria": "Informationen zu geschätzten Credits",
   "genjutsu.estimate.approx_usd": "≈ {amount}",

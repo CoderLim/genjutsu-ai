@@ -684,6 +684,7 @@
   "genjutsu.credits.view_packs": "Ver pacotes de créditos",
   "genjutsu.error.photo_quality": "Essas fotos não funcionaram para a geração. Tente fotos frontais, mais nítidas e com maior resolução, mostrando bem o rosto.",
   "genjutsu.error.provider_failed": "Falha na geração. Tente novamente mais tarde.",
+  "genjutsu.error.refund_pending_review": "{message} O reembolso dos seus créditos está aguardando análise.",
   "genjutsu.estimate.credits": "~{count} cr",
   "genjutsu.estimate.help_aria": "Sobre os créditos estimados",
   "genjutsu.estimate.approx_usd": "≈ {amount}",

@@ -29,6 +29,10 @@ import { estimateGenjutsuCreditsForProvider } from '@/modules/genjutsu/pricing';
 import type { GenjutsuProvider } from '@/modules/genjutsu/types';
 import { ApiError, apiGet, apiPost, uploadToSignedUrl } from '@/lib/api-client';
 import { cn } from '@/lib/cn';
+import {
+  withGenjutsuRefundReviewMessage,
+  type GenjutsuRefundOutcome,
+} from '@/lib/genjutsu-refund-review';
 import { trimVideoToFile } from '@/lib/trim-video';
 import { collectUploadDiagnostics } from '@/lib/upload-diagnostics';
 import {
@@ -76,14 +80,13 @@ type GenerationStart = {
   reservedCredits: number;
 };
 
-type GenerationPoll = {
+type GenerationPoll = GenjutsuRefundOutcome & {
   status: 'processing' | 'completed' | 'failed';
   providerStatus: string;
   videoUrl: string | null;
   error?: string;
   errorCode?: string;
   reservedCredits?: number;
-  refundedCredits?: number;
   requiredCredits?: number;
   balance?: number;
 };
@@ -687,10 +690,13 @@ export function BurningBridgesAiGeneratorPanel({
 
           creditGate.clear();
           setJobError(
-            generationFailureUiMessage(polled.error, polled.errorCode) ||
-              m['site.generator.failed_status']({
-                status: polled.providerStatus,
-              })
+            withGenjutsuRefundReviewMessage(
+              generationFailureUiMessage(polled.error, polled.errorCode) ||
+                m['site.generator.failed_status']({
+                  status: polled.providerStatus,
+                }),
+              polled
+            )
           );
           return;
         }
@@ -948,7 +954,10 @@ export function BurningBridgesAiGeneratorPanel({
         }
 
         creditGate.clear();
-        const uiMessage = providerSubmitUiMessage(cause);
+        const uiMessage = withGenjutsuRefundReviewMessage(
+          providerSubmitUiMessage(cause),
+          cause
+        );
         toast.error(uiMessage);
         setJobError(uiMessage);
         return;

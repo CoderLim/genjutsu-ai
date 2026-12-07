@@ -684,6 +684,7 @@
   "genjutsu.credits.view_packs": "クレジットパックを見る",
   "genjutsu.error.photo_quality": "これらの写真では生成できませんでした。より鮮明で解像度の高い正面の顔がはっきり写った写真で、もう一度お試しください。",
   "genjutsu.error.provider_failed": "動画の生成に失敗しました。しばらくしてからもう一度お試しください。",
+  "genjutsu.error.refund_pending_review": "{message} クレジットの返還は確認待ちです。",
   "genjutsu.estimate.credits": "約{count}クレジット",
   "genjutsu.estimate.help_aria": "クレジットの見積もりについて",
   "genjutsu.estimate.approx_usd": "≈ {amount}",

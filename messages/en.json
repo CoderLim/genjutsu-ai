@@ -849,6 +849,7 @@
   "genjutsu.safety.upload_hint": "Up to 8 images",
   "genjutsu.safety.checking_aria": "Checking reference image",
   "genjutsu.error.provider_failed": "Generation failed. Please try again later.",
+  "genjutsu.error.refund_pending_review": "{message} Your credit refund is pending review.",
   "genjutsu.error.photo_quality": "These photos didn't work for generation. Try sharper, higher-resolution, front-facing shots with a clear face, then try again.",
   "genjutsu.credits.insufficient_title": "Not enough credits",
   "genjutsu.credits.insufficient_description": "This generation needs {count} credits.",

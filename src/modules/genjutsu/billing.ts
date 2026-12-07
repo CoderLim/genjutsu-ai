@@ -1,6 +1,8 @@
 import { and, eq, inArray, lt } from 'drizzle-orm';
 
 import { db } from '@/core/db';
+import { getD1Binding } from '@/core/db/d1';
+import { envConfigs } from '@/config';
 import { aiTask } from '@/config/db/schema';
 import {
   consume,
@@ -10,6 +12,7 @@ import {
 } from '@/modules/credits/service';
 import { getUuid } from '@/lib/hash';
 
+import { refundD1GenjutsuTask } from './d1-refund';
 import {
   type GenjutsuMode,
   type GenjutsuProvider,
@@ -29,6 +32,7 @@ export type GenjutsuTaskStatus =
   | 'submitting'
   | 'submitted'
   | 'refunding'
+  | 'refund_review_required'
   | 'completed'
   | 'submission_unknown'
   | 'refunded';
@@ -1272,7 +1276,22 @@ export async function refundGenjutsuGeneration(params: {
   /** Upstream provider error.code when available (e.g. Ark). */
   providerCode?: string | null;
   errorCode?: string;
+  /** Verified legacy claim, only supplied by manual reconciliation on D1. */
+  legacyRefundClaim?: string;
 }) {
+  const result = {
+    providerStatus: params.providerStatus ?? null,
+    error: params.error,
+    ...(params.providerError ? { providerError: params.providerError } : {}),
+    ...(params.providerCode ? { providerCode: params.providerCode } : {}),
+    ...(params.errorCode ? { errorCode: params.errorCode } : {}),
+  };
+
+  if (envConfigs.database_provider === 'd1') {
+    await refundD1GenjutsuTask(getD1Binding(), { ...params, result });
+    return getGenjutsuTaskById(params);
+  }
+
   return db().transaction(async (tx: any) => {
     const [task] = await tx
       .select()
@@ -1347,11 +1366,7 @@ export async function refundGenjutsuGeneration(params: {
     }
 
     const taskResult = JSON.stringify({
-      providerStatus: params.providerStatus ?? null,
-      error: params.error,
-      ...(params.providerError ? { providerError: params.providerError } : {}),
-      ...(params.providerCode ? { providerCode: params.providerCode } : {}),
-      ...(params.errorCode ? { errorCode: params.errorCode } : {}),
+      ...result,
       refundedCredits: claimed.costCredits,
     });
 

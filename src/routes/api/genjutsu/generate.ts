@@ -960,7 +960,7 @@ async function POST({ request }: { request: Request }) {
         error instanceof ZombieHugPreflightError ||
         error instanceof ZombieHugProviderBindingError
       ) {
-        await refundGenjutsuGeneration({
+        const refunded = await refundGenjutsuGeneration({
           generationId,
           userId: session.user.id,
           providerStatus: 'preflight_failed',
@@ -972,7 +972,10 @@ async function POST({ request }: { request: Request }) {
           {
             code: 'PROVIDER_PREFLIGHT_FAILED',
             generationId,
-            refundedCredits: task.costCredits || 0,
+            refundedCredits:
+              refunded?.status === 'refunded' ? refunded.costCredits : 0,
+            refundReviewRequired:
+              refunded?.status === 'refund_review_required' || undefined,
           },
           { status: 400 }
         );
@@ -1024,7 +1027,7 @@ async function POST({ request }: { request: Request }) {
           );
         }
 
-        await refundGenjutsuGeneration({
+        const refunded = await refundGenjutsuGeneration({
           generationId,
           userId: session.user.id,
           providerStatus: `http_${error.status}`,
@@ -1039,7 +1042,10 @@ async function POST({ request }: { request: Request }) {
           {
             code: failure.errorCode,
             generationId,
-            refundedCredits: task.costCredits || 0,
+            refundedCredits:
+              refunded?.status === 'refunded' ? refunded.costCredits : 0,
+            refundReviewRequired:
+              refunded?.status === 'refund_review_required' || undefined,
             ...providerFailureDebugFields({
               providerError: failure.providerError,
               providerCode: failure.providerCode,

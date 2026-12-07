@@ -1,7 +1,7 @@
 import { drizzle } from 'drizzle-orm/d1';
 
 // Minimal D1Database type to avoid pulling in @cloudflare/workers-types globally
-type D1Database = {
+export type D1Database = {
   prepare(query: string): any;
   batch(statements: any[]): Promise<any[]>;
   exec(query: string): Promise<any>;
@@ -18,7 +18,7 @@ let d1DbInstance: ReturnType<typeof drizzle> | null = null;
  * by the server entry (src/server.ts, via `cloudflare:workers`). Nitro's
  * cloudflare presets also expose it as `globalThis.__env__` — check both.
  */
-function getD1Binding(): D1Database {
+export function getD1Binding(): D1Database {
   const g = globalThis as any;
   const env = g.__CF_ENV__ ?? g.__env__;
   const binding = env?.DB;

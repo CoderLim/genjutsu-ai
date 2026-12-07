@@ -71,6 +71,7 @@ interface Generation {
   taskId: string | null;
   providerStatus: string | null;
   failureStage: string | null;
+  refundReviewReason: string | null;
   errorCode: string | null;
   providerCode: string | null;
   errorFileIndex: number | null;
@@ -145,6 +146,7 @@ const STATUSES = [
   'query_review',
   'persistence_review',
   'refunding',
+  'refund_review_required',
   'refunded',
 ] as const;
 
@@ -152,6 +154,7 @@ function statusVariant(status: string) {
   if (status === 'completed') return 'default';
   if (
     status === 'refunded' ||
+    status === 'refund_review_required' ||
     status === 'failed_preflight' ||
     status === 'submission_unknown' ||
     status === 'query_review' ||
@@ -906,6 +909,10 @@ function GenerationsPage() {
                   {detail.status === 'submission_unknown' ? (
                     <div className="text-destructive mt-1 text-xs">
                       {m['admin.generations.submission_unknown_hint']()}
+                    </div>
+                  ) : detail.refundReviewReason ? (
+                    <div className="text-destructive mt-1 text-xs">
+                      {detail.refundReviewReason}
                     </div>
                   ) : detail.status === 'query_review' ? (
                     <div className="text-destructive mt-1 text-xs">

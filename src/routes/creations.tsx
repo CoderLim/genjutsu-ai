@@ -122,7 +122,11 @@ function statusLabel(status: string) {
   if (status === 'completed') return m['creations.status.completed']();
   // Query lookup failed repeatedly, but upstream generation/billing is
   // unconfirmed. Display review, not failure or indefinite Processing.
-  if (status === 'query_review' || status === 'persistence_review') {
+  if (
+    status === 'query_review' ||
+    status === 'persistence_review' ||
+    status === 'refund_review_required'
+  ) {
     return m['creations.live_review']();
   }
   if (
@@ -144,6 +148,7 @@ function statusVariant(status: string) {
   if (
     status === 'failed' ||
     status === 'refunded' ||
+    status === 'refund_review_required' ||
     status === 'failed_preflight' ||
     status === 'insufficient_credits'
   ) {
@@ -354,6 +359,7 @@ function GenerationCard({
   const failed =
     generation.status === 'failed' ||
     generation.status === 'refunded' ||
+    generation.status === 'refund_review_required' ||
     generation.status === 'failed_preflight' ||
     generation.status === 'insufficient_credits';
   const sourceUrl = generation.sourceVideoUrl;

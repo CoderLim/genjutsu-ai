@@ -345,6 +345,10 @@ async function GET({ request }: { request: Request }) {
           typeof result?.providerStatus === 'string'
             ? result.providerStatus
             : null,
+        refundReviewReason:
+          typeof result?.refundReviewReason === 'string'
+            ? result.refundReviewReason
+            : null,
         failureStage: typeof result?.stage === 'string' ? result.stage : null,
         errorCode:
           typeof result?.errorCode === 'string' ? result.errorCode : null,

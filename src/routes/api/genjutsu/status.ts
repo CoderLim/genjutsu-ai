@@ -125,16 +125,22 @@ async function GET({ request }: { request: Request }) {
       });
     }
 
-    if (task.status === 'refunded') {
+    if (
+      task.status === 'refunded' ||
+      task.status === 'refund_review_required'
+    ) {
       const failure = userFacingRefundError(parsed.result);
+      const needsRefundReview = task.status === 'refund_review_required';
       return respData({
         status: 'failed',
         providerStatus: parsed.result?.providerStatus || 'failed',
         videoUrl: null,
         error: failure.error,
         errorCode: failure.errorCode,
-        refundedCredits:
-          parsed.result?.refundedCredits ?? task.costCredits ?? 0,
+        refundedCredits: needsRefundReview
+          ? 0
+          : (parsed.result?.refundedCredits ?? task.costCredits ?? 0),
+        refundReviewRequired: needsRefundReview || undefined,
         ...providerFailureDebugFields({
           providerError: failure.providerError,
           providerCode: failure.providerCode,
@@ -231,8 +237,13 @@ async function GET({ request }: { request: Request }) {
       });
 
       if (settled?.status !== 'completed') {
+        const needsRefundReview = settled?.status === 'refund_review_required';
         return respData({
-          status: settled?.status === 'refunded' ? 'failed' : 'processing',
+          status:
+            settled?.status === 'refunded' || needsRefundReview
+              ? 'failed'
+              : 'processing',
+          refundReviewRequired: needsRefundReview || undefined,
           providerStatus: settled?.status || 'processing',
           videoUrl: null,
           reservedCredits: task.costCredits || 0,
@@ -314,12 +325,14 @@ async function GET({ request }: { request: Request }) {
       }
 
       const settledParsed = settled ? parseGenjutsuTaskInfo(settled) : null;
+      const needsRefundReview = settled?.status === 'refund_review_required';
       const refundFailure =
-        settled?.status === 'refunded'
+        settled?.status === 'refunded' || needsRefundReview
           ? userFacingRefundError(settledParsed?.result)
           : null;
       return respData({
-        status: settled?.status === 'refunded' ? 'failed' : 'processing',
+        status: refundFailure ? 'failed' : 'processing',
+        refundReviewRequired: needsRefundReview || undefined,
         providerStatus:
           settledParsed?.result?.providerStatus ||
           settled?.status ||
@@ -382,7 +395,10 @@ async function GET({ request }: { request: Request }) {
         videoUrl: null,
         error: failure.error,
         errorCode: failure.errorCode,
-        refundedCredits: refunded?.costCredits ?? task.costCredits ?? 0,
+        refundedCredits:
+          refunded?.status === 'refunded' ? refunded.costCredits : 0,
+        refundReviewRequired:
+          refunded?.status === 'refund_review_required' || undefined,
         ...providerFailureDebugFields({
           providerError: failure.providerError,
           providerCode: failure.providerCode,

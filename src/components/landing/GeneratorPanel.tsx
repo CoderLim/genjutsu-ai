@@ -16,6 +16,10 @@ import { useSession } from '@/core/auth/client';
 import { estimateGenjutsuCreditsForProvider } from '@/modules/genjutsu/pricing';
 import { ApiError, apiGet, apiPost, uploadToSignedUrl } from '@/lib/api-client';
 import { cn } from '@/lib/cn';
+import {
+  withGenjutsuRefundReviewMessage,
+  type GenjutsuRefundOutcome,
+} from '@/lib/genjutsu-refund-review';
 import { createTemplateApplication } from '@/lib/template-application';
 import { collectUploadDiagnostics } from '@/lib/upload-diagnostics';
 import {
@@ -1066,7 +1070,7 @@ type GenerationStart = {
   providerCostUsd?: number | null;
 };
 
-type GenerationPoll = {
+type GenerationPoll = GenjutsuRefundOutcome & {
   status: 'processing' | 'completed' | 'failed';
   providerStatus: string;
   videoUrl: string | null;
@@ -1074,7 +1078,6 @@ type GenerationPoll = {
   errorCode?: string;
   providerError?: string;
   reservedCredits?: number;
-  refundedCredits?: number;
   requiredCredits?: number;
   balance?: number;
 };
@@ -1540,11 +1543,13 @@ export function GeneratorPanel({
           }
 
           creditGate.clear();
-          const uiError =
+          const uiError = withGenjutsuRefundReviewMessage(
             generationFailureUiMessage(polled.error, polled.errorCode) ||
-            m['site.generator.failed_status']({
-              status: polled.providerStatus,
-            });
+              m['site.generator.failed_status']({
+                status: polled.providerStatus,
+              }),
+            polled
+          );
           setError(uiError);
           return;
         }
@@ -1892,7 +1897,10 @@ export function GeneratorPanel({
           apiData?.code === 'PROVIDER_LIKENESS_REJECTED' ||
           (typeof cause.message === 'string' &&
             isLikenessRejectionMessage(cause.message));
-        const uiMessage = providerSubmitUiMessage(cause);
+        const uiMessage = withGenjutsuRefundReviewMessage(
+          providerSubmitUiMessage(cause),
+          cause
+        );
         logProviderFailureDebug(apiData, 'generate');
         if (likenessRejected) toast.error(uiMessage);
         setError(uiMessage);

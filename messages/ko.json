@@ -684,6 +684,7 @@
   "genjutsu.credits.view_packs": "크레딧 패키지 보기",
   "genjutsu.error.photo_quality": "이 사진으로는 생성이 되지 않았습니다. 더 선명하고 해상도가 높으며 얼굴이 잘 보이는 정면 사진으로 다시 시도해 주세요.",
   "genjutsu.error.provider_failed": "동영상 생성에 실패했습니다. 나중에 다시 시도해 주세요.",
+  "genjutsu.error.refund_pending_review": "{message} 크레딧 환급은 검토 대기 중입니다.",
   "genjutsu.estimate.credits": "약 {count}크레딧",
   "genjutsu.estimate.help_aria": "예상 크레딧 안내",
   "genjutsu.estimate.approx_usd": "≈ {amount}",
