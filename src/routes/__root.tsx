@@ -119,7 +119,7 @@ function RootComponent() {
             src={analytics.plausibleSrc || undefined}
           />
         ) : null}
-        <Pvuv siteId="N7yrymH5" />
+        <Pvuv siteId="AGKqWXCP" />
         {analytics?.adsenseCode ? <Ads code={analytics.adsenseCode} /> : null}
         <CustomerService
           crispWebsiteId={analytics?.crispWebsiteId || undefined}
